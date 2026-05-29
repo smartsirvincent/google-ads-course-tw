@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Ads 搜尋廣告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf5ec;
+  --bg-tint: #f3ead7;
+  --paper: #fffdf7;
+  --ink: #1a1410;
+  --ink-soft: #4a3f33;
+  --ink-faint: #8a7a66;
+  --accent: #c64a1f;
+  --accent-soft: #f4731c;
+  --rule: #d9cdb4;
+  --code-bg: #2d2418;
+  --code-fg: #f4ecd8;
+  --sidebar-w: 320px;
+  --max-read: 720px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Noto Serif TC", Georgia, "Times New Roman", serif;
+  background: var(--bg); color: var(--ink);
+  line-height: 1.85; font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.app { display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-height: 100vh; }
+aside.sidebar {
+  background: var(--bg-tint);
+  border-right: 1px solid var(--rule);
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  padding: 32px 24px 60px;
+}
+.brand {
+  font-family: "Noto Serif TC", Georgia, "Times New Roman", serif;
+  font-weight: 900; font-size: 22px;
+  letter-spacing: -0.01em; line-height: 1.2;
+  color: var(--ink); margin-bottom: 4px;
+}
+.brand-sub {
+  font-family: "Noto Sans TC", system-ui, sans-serif; font-size: 12px;
+  color: var(--ink-faint); letter-spacing: 0.12em;
+  text-transform: uppercase; margin-bottom: 24px;
+}
+.search input {
+  width: 100%; padding: 10px 14px;
+  border: 1px solid var(--rule); background: var(--paper);
+  border-radius: 2px; font: inherit; font-size: 14px;
+  color: var(--ink); outline: none; transition: border-color .15s;
+}
+.search input:focus { border-color: var(--accent); }
+.search { margin-bottom: 20px; }
+.progress-summary {
+  font-family: "Noto Sans TC", system-ui, sans-serif; font-size: 12px;
+  color: var(--ink-faint); margin-bottom: 8px;
+  display: flex; justify-content: space-between;
+}
+.progress-bar { height: 3px; background: var(--rule); border-radius: 2px; overflow: hidden; margin-bottom: 20px; }
+.progress-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width .3s ease; }
+nav.toc { margin-top: 8px; }
+.nav-chapter { margin-bottom: 4px; }
+.nav-ch-toggle {
+  width: 100%; text-align: left; background: transparent; border: 0;
+  padding: 8px 4px; cursor: pointer; font: inherit;
+  display: flex; align-items: baseline; gap: 8px;
+  color: var(--ink); font-family: "Noto Sans TC", system-ui, sans-serif;
+  font-size: 13px; font-weight: 700;
+}
+.nav-ch-toggle:hover { color: var(--accent); }
+.nav-ch-toggle .ch-num { color: var(--accent); font-family: "JetBrains Mono", monospace; font-size: 11px; }
+.nav-ch-toggle .ch-title { flex: 1; }
+.nav-ch-toggle .ch-arrow { font-size: 10px; color: var(--ink-faint); transition: transform .2s; }
+.nav-chapter[data-open="true"] .ch-arrow { transform: rotate(90deg); }
+.nav-lessons {
+  list-style: none; padding: 0 0 0 18px; margin: 4px 0 12px;
+  display: none; border-left: 1px solid var(--rule);
+}
+.nav-chapter[data-open="true"] .nav-lessons { display: block; }
+.nav-lessons li { margin: 2px 0; }
+.nav-lessons a {
+  display: block; padding: 4px 8px;
+  font-family: "Noto Sans TC", system-ui, sans-serif; font-size: 12.5px; line-height: 1.45;
+  color: var(--ink-soft); text-decoration: none;
+  border-radius: 2px; transition: background .12s, color .12s;
+}
+.nav-lessons a:hover { background: var(--paper); color: var(--accent); }
+.nav-lessons a.done::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+.nav-lessons .lnum { display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--ink-faint); width: 30px; }
+main.content { padding: 60px 64px 120px; max-width: calc(var(--max-read) + 200px); margin: 0 auto; }
+.hero { margin-bottom: 80px; padding-bottom: 40px; border-bottom: 4px double var(--rule); }
+.hero-eyebrow {
+  font-family: "Noto Sans TC", system-ui, sans-serif; font-size: 11px; letter-spacing: 0.3em;
+  color: var(--accent); text-transform: uppercase; margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: "Noto Serif TC", Georgia, "Times New Roman", serif; font-weight: 900;
+  font-size: 64px; line-height: 1.05; letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+.hero-lede { font-size: 22px; line-height: 1.55; color: var(--ink-soft); font-style: italic; max-width: 600px; margin-bottom: 24px; }
+.hero-meta { font-family: "Noto Sans TC", system-ui, sans-serif; font-size: 13px; color: var(--ink-faint); letter-spacing: 0.05em; display: flex; gap: 24px; flex-wrap: wrap; }
+.hero-meta strong { color: var(--accent); font-weight: 700; }
+section.chapter { margin: 80px 0 0; }
+.ch-header { margin-bottom: 60px; padding: 48px 0 40px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); text-align: center; }
+.ch-eyebrow { font-family: "Noto Sans TC", system-ui, sans-serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+.ch-header .ch-title { font-family: "Noto Serif TC", Georgia, "Times New Roman", serif; font-weight: 900; font-size: 44px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
+.ch-header .ch-subtitle { font-size: 17px; color: var(--ink-soft); font-style: italic; max-width: 600px; margin: 0 auto 16px; }
+.ch-header .ch-meta { font-family: "Noto Sans TC", system-ui, sans-serif; font-size: 12px; color: var(--ink-faint); letter-spacing: 0.15em; }
+article.lesson { max-width: var(--max-read); margin: 0 auto 80px; background: var(--paper); padding: 48px 56px; border: 1px solid var(--rule); box-shadow: 0 1px 3px rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.04); position: relative; }
+.lesson-header { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
+.lesson-meta-row { display: flex; align-items: center; gap: 16px; font-family: "Noto Sans TC", system-ui, sans-serif; font-size: 11.5px; color: var(--ink-faint); letter-spacing: 0.1em; margin-bottom: 12px; text-transform: uppercase; }
+.lesson-num { color: var(--accent); font-weight: 700; }
+.progress-toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; text-transform: none; letter-spacing: 0; font-size: 12px; }
+.progress-toggle input { cursor: pointer; accent-color: var(--accent); }
+.lesson-title { font-family: "Noto Serif TC", Georgia, "Times New Roman", serif; font-weight: 900; font-size: 36px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.015em; }
+.lesson.done .lesson-title::after { content: " ✓"; color: var(--accent); font-size: 24px; }
+.lesson-subtitle { font-size: 17px; color: var(--ink-soft); font-style: italic; }
+.lesson-section { margin: 36px 0; }
+.section-title { font-family: "Noto Sans TC", system-ui, sans-serif; font-weight: 700; font-size: 12px; color: var(--accent); letter-spacing: 0.25em; text-transform: uppercase; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.section-body p { margin: 0 0 1.2em; }
+.hint { display: flex; gap: 16px; background: var(--bg-tint); border-left: 4px solid var(--accent); padding: 20px 24px; margin: 24px 0; border-radius: 2px; }
+.hint.warn { border-left-color: #d97706; }
+.hint.stop { border-left-color: #dc2626; }
+.hint-icon { font-size: 22px; line-height: 1.4; }
+.hint-body { flex: 1; font-style: italic; color: var(--ink-soft); }
+ul.bullets { list-style: none; padding: 0; margin: 16px 0; }
+ul.bullets li { position: relative; padding: 6px 0 6px 24px; border-bottom: 1px dotted var(--rule); }
+ul.bullets li:last-child { border-bottom: 0; }
+ul.bullets li::before { content: "—"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+ul.bullets .sub { font-size: 14.5px; color: var(--ink-faint); padding-left: 16px; margin-top: 4px; }
+ul.bullets .answer { font-size: 14.5px; color: var(--accent); padding-left: 16px; margin-top: 4px; font-weight: 700; }
+.qa { background: rgba(0,0,0,0.03); border: 1px solid var(--rule); padding: 18px 22px; margin: 16px 0; border-radius: 2px; }
+.qa .qtext { font-weight: 700; margin-bottom: 8px; }
+.qa .opt { padding: 4px 0 4px 18px; position: relative; font-size: 15px; color: var(--ink-soft); }
+.qa .opt::before { content: "○"; position: absolute; left: 0; color: var(--ink-faint); font-size: 11px; top: 8px; }
+.qa .answer { color: var(--accent); font-weight: 700; margin-top: 8px; padding-left: 18px; }
+pre.code { background: var(--code-bg); color: var(--code-fg); padding: 18px 22px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; margin: 16px 0; border-radius: 2px; }
+.subhead { font-family: "Noto Serif TC", Georgia, "Times New Roman", serif; font-weight: 700; font-size: 20px; margin: 24px 0 12px; color: var(--ink); }
+.lesson.hidden, .chapter.hidden { display: none; }
+.search-empty { text-align: center; color: var(--ink-faint); font-style: italic; padding: 80px 20px; }
+@media (max-width: 960px) {
+  .app { grid-template-columns: 1fr; }
+  aside.sidebar { position: relative; height: auto; max-height: 60vh; }
+  main.content { padding: 32px 20px 80px; }
+  article.lesson { padding: 28px 22px; }
+  .hero h1 { font-size: 40px; }
+  .hero-lede { font-size: 18px; }
+  .ch-header .ch-title { font-size: 32px; }
+  .lesson-title { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">Google Ads 搜尋廣告</div>
+    <div class="brand-sub">2026 AI 時代的完整實戰課程 — 從拍賣機制、智慧出價、AI Max、品質分數到第一方資料策略</div>
+    <div class="search"><input type="search" id="search" placeholder="搜尋課程內容..." autocomplete="off"></div>
+    <div class="progress-summary"><span>學習進度</span><span><span id="progress-count">0</span> / 40</span></div>
+    <div class="progress-bar"><div class="progress-bar-fill" id="progress-bar-fill"></div></div>
+    <nav class="toc"><div class="nav-chapter" data-ch="01"><button class="nav-ch-toggle" type="button" aria-expanded="false"><span class="ch-num">CH01</span><span class="ch-title">認識 Google Ads</span><span class="ch-arrow">▸</span></button><ul class="nav-lessons">
+<li><a href="#L1.1" data-lid="1.1"><span class="lnum">1.1</span> 廣告大環境總覽</a></li>
+<li><a href="#L1.2" data-lid="1.2"><span class="lnum">1.2</span> 搜尋 vs 其他廣告類型</a></li>
+<li><a href="#L1.3" data-lid="1.3"><span class="lnum">1.3</span> 2026 AI 時代的關鍵改變</a></li>
+<li><a href="#L1.4" data-lid="1.4"><span class="lnum">1.4</span> 拍賣機制與 Ad Rank</a></li>
+</ul></div>
+<div class="nav-chapter" data-ch="02"><button class="nav-ch-toggle" type="button" aria-expanded="false"><span class="ch-num">CH02</span><span class="ch-title">帳戶結構與設定</span><span class="ch-arrow">▸</span></button><ul class="nav-lessons">
+<li><a href="#L2.1" data-lid="2.1"><span class="lnum">2.1</span> 帳戶 → 活動 → 廣告群組 → 廣告</a></li>
+<li><a href="#L2.2" data-lid="2.2"><span class="lnum">2.2</span> 2026 推薦的「精簡型」結構</a></li>
+<li><a href="#L2.3" data-lid="2.3"><span class="lnum">2.3</span> 開設帳戶與付款設定</a></li>
+<li><a href="#L2.4" data-lid="2.4"><span class="lnum">2.4</span> 設定轉換追蹤</a></li>
+</ul></div>
+<div class="nav-chapter" data-ch="03"><button class="nav-ch-toggle" type="button" aria-expanded="false"><span class="ch-num">CH03</span><span class="ch-title">關鍵字策略</span><span class="ch-arrow">▸</span></button><ul class="nav-lessons">
+<li><a href="#L3.1" data-lid="3.1"><span class="lnum">3.1</span> 關鍵字研究方法</a></li>
+<li><a href="#L3.2" data-lid="3.2"><span class="lnum">3.2</span> 三種比對類型在 2026 的新意義</a></li>
+<li><a href="#L3.3" data-lid="3.3"><span class="lnum">3.3</span> 為什麼 broad match 變成預設推薦</a></li>
+<li><a href="#L3.4" data-lid="3.4"><span class="lnum">3.4</span> 否定關鍵字管理</a></li>
+</ul></div>
+<div class="nav-chapter" data-ch="04"><button class="nav-ch-toggle" type="button" aria-expanded="false"><span class="ch-num">CH04</span><span class="ch-title">廣告文案 RSA</span><span class="ch-arrow">▸</span></button><ul class="nav-lessons">
+<li><a href="#L4.1" data-lid="4.1"><span class="lnum">4.1</span> 什麼是 RSA 多元搜尋廣告</a></li>
+<li><a href="#L4.2" data-lid="4.2"><span class="lnum">4.2</span> 撰寫高品質標題與描述</a></li>
+<li><a href="#L4.3" data-lid="4.3"><span class="lnum">4.3</span> 釘選 (Pinning) 的時機與風險</a></li>
+<li><a href="#L4.4" data-lid="4.4"><span class="lnum">4.4</span> 廣告強度與資產表現報告</a></li>
+</ul></div>
+<div class="nav-chapter" data-ch="05"><button class="nav-ch-toggle" type="button" aria-expanded="false"><span class="ch-num">CH05</span><span class="ch-title">出價策略</span><span class="ch-arrow">▸</span></button><ul class="nav-lessons">
+<li><a href="#L5.1" data-lid="5.1"><span class="lnum">5.1</span> 手動 vs 智慧出價</a></li>
+<li><a href="#L5.2" data-lid="5.2"><span class="lnum">5.2</span> 目標 CPA (tCPA)</a></li>
+<li><a href="#L5.3" data-lid="5.3"><span class="lnum">5.3</span> 目標 ROAS (tROAS)</a></li>
+<li><a href="#L5.4" data-lid="5.4"><span class="lnum">5.4</span> 最大化轉換 (Max Conversions)</a></li>
+<li><a href="#L5.5" data-lid="5.5"><span class="lnum">5.5</span> 切換出價策略的時機</a></li>
+</ul></div>
+<div class="nav-chapter" data-ch="06"><button class="nav-ch-toggle" type="button" aria-expanded="false"><span class="ch-num">CH06</span><span class="ch-title">品質分數</span><span class="ch-arrow">▸</span></button><ul class="nav-lessons">
+<li><a href="#L6.1" data-lid="6.1"><span class="lnum">6.1</span> 品質分數三大因素</a></li>
+<li><a href="#L6.2" data-lid="6.2"><span class="lnum">6.2</span> 預期 CTR 與廣告相關性</a></li>
+<li><a href="#L6.3" data-lid="6.3"><span class="lnum">6.3</span> 到達網頁體驗</a></li>
+</ul></div>
+<div class="nav-chapter" data-ch="07"><button class="nav-ch-toggle" type="button" aria-expanded="false"><span class="ch-num">CH07</span><span class="ch-title">AI Max for Search</span><span class="ch-arrow">▸</span></button><ul class="nav-lessons">
+<li><a href="#L7.1" data-lid="7.1"><span class="lnum">7.1</span> 什麼是 AI Max</a></li>
+<li><a href="#L7.2" data-lid="7.2"><span class="lnum">7.2</span> 三大功能</a></li>
+<li><a href="#L7.3" data-lid="7.3"><span class="lnum">7.3</span> 何時該開 AI Max</a></li>
+<li><a href="#L7.4" data-lid="7.4"><span class="lnum">7.4</span> DSA 移轉 AI Max</a></li>
+</ul></div>
+<div class="nav-chapter" data-ch="08"><button class="nav-ch-toggle" type="button" aria-expanded="false"><span class="ch-num">CH08</span><span class="ch-title">廣告資產</span><span class="ch-arrow">▸</span></button><ul class="nav-lessons">
+<li><a href="#L8.1" data-lid="8.1"><span class="lnum">8.1</span> 為什麼資產這麼重要</a></li>
+<li><a href="#L8.2" data-lid="8.2"><span class="lnum">8.2</span> Sitelinks 網站連結</a></li>
+<li><a href="#L8.3" data-lid="8.3"><span class="lnum">8.3</span> Callouts 與其他資產</a></li>
+<li><a href="#L8.4" data-lid="8.4"><span class="lnum">8.4</span> 自動產生的資產</a></li>
+</ul></div>
+<div class="nav-chapter" data-ch="09"><button class="nav-ch-toggle" type="button" aria-expanded="false"><span class="ch-num">CH09</span><span class="ch-title">受眾與第一方資料</span><span class="ch-arrow">▸</span></button><ul class="nav-lessons">
+<li><a href="#L9.1" data-lid="9.1"><span class="lnum">9.1</span> 受眾信號的新角色</a></li>
+<li><a href="#L9.2" data-lid="9.2"><span class="lnum">9.2</span> Customer Match</a></li>
+<li><a href="#L9.3" data-lid="9.3"><span class="lnum">9.3</span> 受眾類型一覽</a></li>
+<li><a href="#L9.4" data-lid="9.4"><span class="lnum">9.4</span> 2026/4 API 變動</a></li>
+</ul></div>
+<div class="nav-chapter" data-ch="10"><button class="nav-ch-toggle" type="button" aria-expanded="false"><span class="ch-num">CH10</span><span class="ch-title">優化與報告</span><span class="ch-arrow">▸</span></button><ul class="nav-lessons">
+<li><a href="#L10.1" data-lid="10.1"><span class="lnum">10.1</span> 解讀搜尋字詞報告</a></li>
+<li><a href="#L10.2" data-lid="10.2"><span class="lnum">10.2</span> 衡量真正的 KPI</a></li>
+<li><a href="#L10.3" data-lid="10.3"><span class="lnum">10.3</span> 預算管理與分配</a></li>
+<li><a href="#L10.4" data-lid="10.4"><span class="lnum">10.4</span> 常見錯誤與優化檢查清單</a></li>
+</ul></div></nav>
+  </aside>
+  <main class="content">
+    <header class="hero">
+      <div class="hero-eyebrow">A Field Guide · 繁體中文版</div>
+      <h1>Google Ads 搜尋廣告</h1>
+      <p class="hero-lede">2026 AI 時代的完整實戰課程 — 從拍賣機制、智慧出價、AI Max、品質分數到第一方資料策略</p>
+      <div class="hero-meta">
+        <span><strong>10</strong> 章</span>
+        <span><strong>40</strong> 課</span>
+        <span>預估 ~4 小時</span>
+      </div>
+    </header>
+    <section class="chapter" id="C01"><header class="ch-header"><div class="ch-eyebrow">章節 01</div><h2 class="ch-title">認識 Google Ads</h2><div class="ch-subtitle">搜尋廣告的世界長怎樣</div><div class="ch-meta">4課 · ⏱ ~16 分鐘</div></header>
+<article class="lesson" id="L1.1" data-lid="1.1"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 1.1 課</span><span class="lesson-time">⏱ ~4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="1.1"><span>已讀</span></label></div><h3 class="lesson-title">廣告大環境總覽</h3><div class="lesson-subtitle">Google Ads 在你行銷組合裡的位置</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>Google Ads 是全世界規模最大的付費廣告平台，從搜尋結果頁、YouTube、Gmail、Discover、地圖到合作網站的展示版位都歸它管。對一個剛起步的品牌或店家來說，「Google Ads」這四個字其實涵蓋了好幾種完全不同的廣告類型——搜尋廣告 (Search)、多媒體 (Display)、影片 (Video)、購物 (Shopping)、以及近年的 Performance Max。本課程聚焦的是其中最古老、也最容易看到投資報酬的「搜尋廣告」。 為什麼搜尋廣告值得單獨拉出一門課？因為它和其他類型在「使用者意圖 (intent)」上有結構性差異。當有人在 Google 打字搜尋「台北小提琴維修」，他通常已經有明確的需求；你的廣告只是在他舉手的那一刻出現。其他類型多半在打斷使用者：他在看影片、滑網頁，你硬塞訊息進去。意圖強度的差距，決定了你應該怎麼下預算、怎麼寫文案、怎麼定義成功。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">想像一下：搜尋廣告像在便利商店收銀台旁邊擺東西——客人本來就要結帳，你只是讓他順手拿一包。Display、YouTube 像在路邊發傳單——人不一定想要，但你能讓很多人看到你。</div></div>
+<p>在 2026 年的行銷組合裡，搜尋廣告通常扮演「需求收割 (demand capture)」的角色，搭配社群、內容、SEO 做「需求創造 (demand generation)」。預算配置沒有標準答案，但很多中小品牌會把 30-50% 的數位預算放在搜尋，因為它最容易直接歸因 (attribution) 出每一塊錢回收多少。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>Google Ads 是平台名稱，底下有搜尋、多媒體、影片、購物、PMax 多種類型</li>
+<li>搜尋廣告的核心優勢是「使用者主動舉手」的高意圖</li>
+<li>其他廣告類型偏向打斷、創造需求</li>
+<li>搜尋通常承擔「需求收割」的角色，最容易看到直接 ROI</li>
+<li>中小品牌數位預算常見配置：搜尋占 30-50%</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 下列哪一種情境最適合用搜尋廣告？</div><div class="opt">想讓還不認識品牌的人留下印象</div><div class="opt">想抓住正在搜尋「台中除蟎服務推薦」的人</div><div class="opt">想觸及在 YouTube 看烹飪節目的家庭主婦</div><div class="answer">✅ 想抓住正在搜尋「台中除蟎服務推薦」的人</div></div>
+<div class="qa"><div class="qtext">Q2: 「需求收割」(demand capture) 指的是什麼？</div><div class="opt">在使用者還沒意識到需求時讓他注意到品牌</div><div class="opt">在使用者已經有需求、正在找解方時出現在他面前</div><div class="opt">收割競爭對手的客戶名單</div><div class="answer">✅ 在使用者已經有需求、正在找解方時出現在他面前</div></div></div></div>
+</div></article>
+<article class="lesson" id="L1.2" data-lid="1.2"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 1.2 課</span><span class="lesson-time">⏱ ~4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="1.2"><span>已讀</span></label></div><h3 class="lesson-title">搜尋 vs 其他廣告類型</h3><div class="lesson-subtitle">什麼時候該用搜尋廣告</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>把搜尋廣告和其他類型擺在一起比較，能讓你決定什麼預算該放哪。搜尋廣告 (Search Ads) 出現在 Google 搜尋結果頁上方或下方，是文字廣告；多媒體廣告 (Display) 是圖片、橫幅，出現在 Google 合作的 200 萬個網站；影片廣告 (YouTube Ads) 出現在 YouTube；購物廣告 (Shopping) 是有圖、有價、有店名的產品卡片；PMax (Performance Max) 是 2022 年後推出的「全通路自動投放」型活動。 決策邏輯其實只有兩個提問：(1) 你要解決的是「人還不知道你」還是「人已經在找你或競品」？(2) 你的轉換週期 (conversion cycle) 多長？前者決定要走需求創造 (Display/Video) 還是需求收割 (Search/Shopping)；後者影響你能不能短期內看到回報。</p>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">常見誤區：「我預算少，就先丟 YouTube 廣告試試水溫。」這是把最難看到 ROI 的類型放在最沒空間試錯的時段。預算 10 萬以下、又是新手的話，搜尋廣告幾乎都是最值得的起點。</div></div>
+<p>搜尋廣告的弱點是「天花板」——一個關鍵字一個月就那麼多搜尋量，你再會操作也加不上去。所以成熟品牌往往的順序是：先用搜尋抓現有需求 → 再用 YouTube/Display 創造新需求 → 用 PMax 補足長尾。本課程聚焦搜尋，但你要記得它只是組合的一塊。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>Search、Display、Video、Shopping、PMax 是 Google Ads 五大類型</li>
+<li>搜尋廣告強在「使用者主動意圖」，弱在搜尋量天花板</li>
+<li>預算少又新手 → 從搜尋廣告起手最容易看到 ROI</li>
+<li>想擴大規模 → 才需要往 Display、YouTube、PMax 延伸</li>
+<li>決策關鍵：你要「收割現有需求」還是「創造新需求」</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 預算每月 5 萬的新品牌，第一個應該嘗試哪種廣告類型？</div><div class="opt">YouTube 影片廣告</div><div class="opt">搜尋廣告</div><div class="opt">多媒體 Display 廣告</div><div class="answer">✅ 搜尋廣告</div></div>
+<div class="qa"><div class="qtext">Q2: 搜尋廣告的最大限制是什麼？</div><div class="opt">無法做精準受眾</div><div class="opt">受限於每個關鍵字的搜尋量天花板</div><div class="opt">不能搭配影片素材</div><div class="answer">✅ 受限於每個關鍵字的搜尋量天花板</div></div>
+<div class="qa"><div class="qtext">Q3: 下列哪一個情境，搜尋廣告比較不適合？</div><div class="opt">推廣全新品類、消費者不知道這種產品存在</div><div class="opt">客人會主動 Google「冷氣維修 台北」</div><div class="opt">想搶競品的品牌字搜尋</div><div class="answer">✅ 推廣全新品類、消費者不知道這種產品存在</div></div></div></div>
+</div></article>
+<article class="lesson" id="L1.3" data-lid="1.3"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 1.3 課</span><span class="lesson-time">⏱ ~4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="1.3"><span>已讀</span></label></div><h3 class="lesson-title">2026 AI 時代的關鍵改變</h3><div class="lesson-subtitle">兩年內變了什麼</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>如果你在 2023 年學過 Google Ads，2026 的版本你會認不太出來。最大的轉變是：AI 從一個「可選功能」變成「預設模式」。Google 不再問你要不要開智慧出價 (Smart Bidding)，而是預設它就是開的；不再問你要不要 broad match，而是把它推到第一順位。理解這個底層轉變，比學任何具體操作都重要。 智慧出價現在每場拍賣會處理超過 70M+ 個信號 (signals)——使用者的時段、裝置、過去行為、當下搜尋情境……這是人類手動調出價永遠做不到的顆粒度。Google 在 Q1 2026 公開過一個數字：Target ROAS 出價比手動 CPC 平均強 38%，這還是同樣帳戶、同樣資料的 A/B 比較。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">想像一下：以前的 Google Ads 像手排車，你要懂引擎、踩離合、換檔；現在像特斯拉自動駕駛——你還是要知道路線和目的地，但細部操作交給系統。</div></div>
+<p>第二個大改變是「第一方資料 (first-party data)」變成最重要的競爭武器。把自己的客戶名單上傳給 Google 訓練系統的品牌，平均 CPA 比沒上傳的低 20-40%。第三是 2026 年 9 月 Google 將推「AI Max for Search」全面接管原本的 DSA (動態搜尋廣告) 和自動產生素材的活動，這部分後面章節會詳述。</p>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">想避雷的也可以用警告 callout：別再用 2022 年以前的教學影片。出價策略、活動類型、推薦做法在這兩年內幾乎全翻過一輪。</div></div></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>AI 從可選功能變成 Google Ads 的預設模式</li>
+<li>Smart Bidding 處理每場拍賣 70M+ 個信號</li>
+<li>Target ROAS vs Manual CPC：2026 Q1 平均強 38%</li>
+<li>第一方資料的品牌 CPA 低 20-40%</li>
+<li>2026/9 起 AI Max 將強制接管 DSA 與自動素材活動</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 2026 年 Google Ads 的智慧出價每場拍賣處理多少信號？</div><div class="opt">約 100 個</div><div class="opt">約 1,000 個</div><div class="opt">70M+ 個</div><div class="answer">✅ 70M+ 個</div></div>
+<div class="qa"><div class="qtext">Q2: 上傳第一方資料 (客戶名單) 的廣告主，平均 CPA 表現如何？</div><div class="opt">比沒上傳的高 20-40%</div><div class="opt">比沒上傳的低 20-40%</div><div class="opt">沒明顯差別</div><div class="answer">✅ 比沒上傳的低 20-40%</div></div>
+<div class="qa"><div class="qtext">Q3: 2026 年 9 月將發生什麼重要變動？</div><div class="opt">Google Ads 終止服務</div><div class="opt">AI Max 強制接管 DSA 與自動素材活動</div><div class="opt">Smart Bidding 改名為 Manual Bidding</div><div class="answer">✅ AI Max 強制接管 DSA 與自動素材活動</div></div></div></div>
+</div></article>
+<article class="lesson" id="L1.4" data-lid="1.4"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 1.4 課</span><span class="lesson-time">⏱ ~4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="1.4"><span>已讀</span></label></div><h3 class="lesson-title">拍賣機制與 Ad Rank</h3><div class="lesson-subtitle">為什麼出價高不一定贏</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>很多人以為 Google Ads 就是「出價最高的人贏」，這是 2010 年的觀念。真實的公式是 Ad Rank（廣告排名）：`Ad Rank = Max CPC × Quality Score + 資產影響 + 拍賣當下情境`。每一場拍賣都在 100-300 毫秒內完成，比你眨眼還快。 Quality Score（品質分數，QS）是 1-10 分，由三個元素組成：預期 CTR、廣告相關性、到達網頁體驗。資產影響指的是你有沒有掛 sitelinks、callouts 這些延伸資產。情境則包含使用者的裝置、時間、地點等。所以即使對手出價是你的兩倍，只要你品質分數和資產夠強，你還是有機會贏，而且通常 CPC 更低。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">想像一下：Google 拍賣不是出價最高就上場，而是像選秀比賽——身高 (出價) 重要，但唱功 (QS)、台風 (資產)、現場觀眾共鳴 (情境) 加總才決定誰登台。</div></div>
+<p>Google 用的是「第二價拍賣 (second-price auction)」邏輯：你實際付的，是「剛好打敗下一名所需的最低金額」，不是你設的 max bid。所以 max bid 你寫 100 元，實際可能付 35 元。另一個重要觀念是 Ad Rank 門檻 (threshold)——自 2017 年起，即使你是當下唯一的廣告主，沒過門檻一樣不會曝光。YMYL（金融、健康類）的門檻又特別高。</p>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">新手最常見的錯：一直拉高出價，但廣告就是不出來。多半不是價錢的問題，是 QS 太低或資產空空——先補這兩塊，CPC 反而會掉。</div></div></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>Ad Rank = Max CPC × Quality Score + 資產 + 情境</li>
+<li>QS 三因素：預期 CTR、廣告相關性、到達網頁體驗</li>
+<li>每場拍賣 100-300 毫秒內完成</li>
+<li>第二價拍賣：實際付額通常低於你設定的 max bid</li>
+<li>即使是唯一競標者，沒過 Ad Rank 門檻仍不會曝光</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 對手的 Max CPC 是你的 2 倍，你還有可能贏拍賣嗎？</div><div class="opt">不可能，出價最高的一定贏</div><div class="opt">有可能，只要 QS 和資產夠強</div><div class="opt">要看當下時段</div><div class="answer">✅ 有可能，只要 QS 和資產夠強</div></div>
+<div class="qa"><div class="qtext">Q2: 廣告一直不出來但出價已經很高，最可能的問題是？</div><div class="opt">預算不夠多</div><div class="opt">品質分數太低或資產不足，沒過 Ad Rank 門檻</div><div class="opt">Google 系統壞了</div><div class="answer">✅ 品質分數太低或資產不足，沒過 Ad Rank 門檻</div></div>
+<div class="qa"><div class="qtext">Q3: 「第二價拍賣」是什麼意思？</div><div class="opt">你必須等第二輪才能下標</div><div class="opt">實際付的是「剛好打敗下一名所需的最低金額」</div><div class="opt">第二次拍賣才會生效</div><div class="answer">✅ 實際付的是「剛好打敗下一名所需的最低金額」</div></div></div></div>
+</div></article>
+</section>
+<section class="chapter" id="C02"><header class="ch-header"><div class="ch-eyebrow">章節 02</div><h2 class="ch-title">帳戶結構與設定</h2><div class="ch-subtitle">打地基</div><div class="ch-meta">4課 · ⏱ ~18 分鐘</div></header>
+<article class="lesson" id="L2.1" data-lid="2.1"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 2.1 課</span><span class="lesson-time">⏱ ~4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="2.1"><span>已讀</span></label></div><h3 class="lesson-title">帳戶 → 活動 → 廣告群組 → 廣告</h3><div class="lesson-subtitle">四層架構</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>Google Ads 是四層結構，由上而下：帳戶 (Account) → 活動 (Campaign) → 廣告群組 (Ad Group) → 廣告 (Ad) + 關鍵字 (Keywords)。每一層管不同的事，搞清楚誰管什麼，後面所有操作都會順。 「帳戶」這層管的是付款、稅務、使用者權限、整體轉換追蹤。「活動」這層管的是預算、地理範圍、語言、出價策略、檔期。「廣告群組」這層把意圖相近的關鍵字綁在一起，並對應一組廣告文案——這層是品質分數實際被計算的層級。「廣告」這層是使用者看到的文字內容。</p>
+<pre class="code">帳戶（付款、權限、轉換追蹤）
+└─ 活動（預算、地區、出價）
+   └─ 廣告群組（關鍵字主題、品質分數）
+      └─ 廣告 + 關鍵字（文案、否定字）</pre>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">想像一下：帳戶是公司、活動是部門、廣告群組是專案小組、廣告是員工的提案。預算放部門、人員放小組，職位混亂整個公司就停擺。</div></div>
+<p>新手最常見的錯，是把所有東西都塞進同一個廣告群組——50 個五花八門的關鍵字 + 一組廣告。結果 QS 全部低分、AI 也學不動。正確的做法是同一個廣告群組裡的關鍵字要「能對應到同一個賣點 / 文案」。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>Google Ads 四層架構：帳戶 → 活動 → 廣告群組 → 廣告</li>
+<li>預算、地理、出價策略放在「活動」層級</li>
+<li>關鍵字和文案綁在「廣告群組」層級</li>
+<li>品質分數是按廣告群組計算的</li>
+<li>同一廣告群組的關鍵字要能對應同一組賣點</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 「預算」設定在 Google Ads 哪一層？</div><div class="opt">帳戶</div><div class="opt">活動</div><div class="opt">廣告群組</div><div class="answer">✅ 活動</div></div>
+<div class="qa"><div class="qtext">Q2: 品質分數是按哪一層計算？</div><div class="opt">帳戶</div><div class="opt">活動</div><div class="opt">廣告群組</div><div class="answer">✅ 廣告群組</div></div>
+<div class="qa"><div class="qtext">Q3: 下列哪一種廣告群組安排不健康？</div><div class="opt">一組裝「除蟎機」相關關鍵字 + 一組除蟎機文案</div><div class="opt">一組裝「除蟎機 + 烘乾機 + 吸塵器 + 洗碗機」+ 一組通用文案</div><div class="opt">一組裝「除蟎機 推薦 / 除蟎機 比較 / 除蟎機 ptt」+ 一組除蟎機選購文案</div><div class="answer">✅ 一組裝「除蟎機 + 烘乾機 + 吸塵器 + 洗碗機」+ 一組通用文案</div></div></div></div>
+</div></article>
+<article class="lesson" id="L2.2" data-lid="2.2"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 2.2 課</span><span class="lesson-time">⏱ ~5 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="2.2"><span>已讀</span></label></div><h3 class="lesson-title">2026 推薦的「精簡型」結構</h3><div class="lesson-subtitle">為什麼 SKAG 過時了</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>2018 年的時候，PPC 圈最流行 SKAG (Single Keyword Ad Group)：每個關鍵字一個廣告群組，極致精細的控制。在那個時代很有效，因為 QS 計算偏向精確比對，文案越貼關鍵字 CTR 越高。但在 2026 年，這個方法已經完全過時——而且會反過來傷害你。 原因是 Smart Bidding 需要「資料」才能學習。一個 SKAG 廣告群組可能一個月只有 5 次轉換，AI 拿這點資料根本訓練不動，出價會亂跳。2026 Google 自己的建議是：用更少、但資料量更大的廣告群組，每組至少要能累積到雙位數轉換 / 月，這樣 AI 才能找到模式。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">想像一下：以前像手工製琴——每個琴每個音都磨到極致；現在像 AI 訓練——你要餵足夠多資料，不然模型只是隨機猜。</div></div>
+<p>新的精簡型 (consolidated) 結構長這樣：一個活動下放 3-7 個廣告群組，每個廣告群組裝 10-30 個同主題關鍵字 (phrase + exact 為主)，配一個 RSA。預算別切太細，讓 Smart Bidding 跨群組分配。如果你過去做過 SKAG 帳戶，遷移時把意圖相近的群組合併、保留歷史轉換資料，不要砍掉重練。</p>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">一個常見的擔心：「合併會不會讓我失去精細控制？」會少一些手動微調的空間，但換來的是 AI 學得動。整體成效通常更好——前提是你的轉換追蹤是正確的。</div></div></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>SKAG (每關鍵字一個廣告群組) 在 2026 已過時</li>
+<li>Smart Bidding 需要每組雙位數轉換 / 月才訓練得動</li>
+<li>推薦：每活動 3-7 個廣告群組、每組 10-30 個同主題關鍵字</li>
+<li>預算別切太細，讓 AI 跨群組調配</li>
+<li>從 SKAG 遷移時保留歷史轉換資料、合併而非刪除</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: SKAG 為什麼在 2026 不再推薦？</div><div class="opt">Google 已禁止此做法</div><div class="opt">切太細導致 Smart Bidding 沒有足夠資料學習</div><div class="opt">SKAG 的廣告無法顯示資產</div><div class="answer">✅ 切太細導致 Smart Bidding 沒有足夠資料學習</div></div>
+<div class="qa"><div class="qtext">Q2: 2026 推薦的廣告群組規模大約是？</div><div class="opt">每組 1 個關鍵字</div><div class="opt">每組 10-30 個同主題關鍵字</div><div class="opt">每組 100+ 個</div><div class="answer">✅ 每組 10-30 個同主題關鍵字</div></div>
+<div class="qa"><div class="qtext">Q3: 從舊 SKAG 帳戶遷移到新結構時，應該怎麼做？</div><div class="opt">把舊群組全砍掉重新建立</div><div class="opt">保留歷史轉換資料、按主題合併群組</div><div class="opt">把所有關鍵字全部丟進同一群組</div><div class="answer">✅ 保留歷史轉換資料、按主題合併群組</div></div></div></div>
+</div></article>
+<article class="lesson" id="L2.3" data-lid="2.3"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 2.3 課</span><span class="lesson-time">⏱ ~4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="2.3"><span>已讀</span></label></div><h3 class="lesson-title">開設帳戶與付款設定</h3><div class="lesson-subtitle">第一次的人怎麼做</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>第一次開 Google Ads 帳戶，前 30 分鐘的選擇會跟著你很久。流程從 ads.google.com 開始，登入你想用的 Google 帳號（建議用品牌專屬而非個人 Gmail）。Google 預設會把你導到「智慧型活動 (Smart Campaign)」精簡模式，這個適合純小店家、但功能受限——進階用戶請在登入後選「切換到專家模式 (Expert Mode)」。</p>
+<pre class="code">步驟順序：
+1. ads.google.com → 用品牌 Gmail 登入
+2. 跳過建活動，點「切換到專家模式」
+3. 設定 → 帳單與付款 → 加上信用卡/銀行帳號
+4. 設定 → 帳戶設定 → 國家、時區（時區一旦設定無法修改）
+5. 設定 → 帳戶存取權限 → 加上同事/外包</pre>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">時區一定要謹慎：「亞洲/台北」一旦設定，未來無法修改。報表、預算重置、自動化規則的時間都依這個。</div></div>
+<p>付款方式有兩種：自動付款 (postpay) 和手動付款 (prepay)。台灣帳戶預設自動付款——廣告先跑、月底結算扣款。手動付款適合預算嚴控、不想讓系統未經授權扣款的人。新手建議自動付款配合「預算上限」設定，避免被嚇到。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">想像一下：開帳戶像辦銀行帳戶。Gmail 名稱、時區、付款方式三件事是「身分證」級別——後面要改很麻煩，第一次就要對。</div></div></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>開帳戶建議用品牌專屬 Gmail，不要用個人帳號</li>
+<li>一定要切到專家模式 (Expert Mode)，不然功能受限</li>
+<li>時區一經設定永久無法修改</li>
+<li>自動付款 vs 手動付款：新手建議自動付款 + 預算上限</li>
+<li>設好帳戶存取權限，方便團隊協作</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 開 Google Ads 帳戶後最先應該做什麼？</div><div class="opt">立刻建立第一個活動</div><div class="opt">切換到專家模式，並設定時區、付款</div><div class="opt">衝到關鍵字研究</div><div class="answer">✅ 切換到專家模式，並設定時區、付款</div></div>
+<div class="qa"><div class="qtext">Q2: 帳戶時區設定後能改嗎？</div><div class="opt">可以隨時改</div><div class="opt">一年可改一次</div><div class="opt">一經設定無法修改</div><div class="answer">✅ 一經設定無法修改</div></div>
+<div class="qa"><div class="qtext">Q3: 對台灣新手廣告主，比較推薦的付款方式是？</div><div class="opt">手動付款 (prepay) 全額預付</div><div class="opt">自動付款 + 預算上限</div><div class="opt">只用禮品卡</div><div class="answer">✅ 自動付款 + 預算上限</div></div></div></div>
+</div></article>
+<article class="lesson" id="L2.4" data-lid="2.4"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 2.4 課</span><span class="lesson-time">⏱ ~5 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="2.4"><span>已讀</span></label></div><h3 class="lesson-title">設定轉換追蹤</h3><div class="lesson-subtitle">在花任何錢之前就做</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>如果你只能從這門課帶走一件事，就是這個：先設好轉換追蹤 (Conversion Tracking)，再花一塊錢。沒有轉換追蹤的 Google Ads，就像看不到分數的籃球賽——你不知道誰投進、為什麼進，更不可能優化。Smart Bidding 也完全沒辦法學習。 「轉換」是你定義的「有價值的使用者行為」——購買、留資料、加 LINE、撥電話。每個轉換有四個欄位：名稱、類別 (purchase/lead/etc.)、價值 (是固定/動態/不算)、計入次數 (每次/每位使用者一次)。寫對這四欄，後面所有報表才對得起來。</p>
+<pre class="code">建立流程：
+1. 工具與設定 → 評估 → 轉換 → 新增動作
+2. 選來源：網站 / 應用程式 / 通話 / 匯入
+3. 填入動作名稱、類別、價值
+4. 取得追蹤代碼，貼到網站（或用 Google Tag Manager）
+5. 開啟 Enhanced Conversions（強化轉換）</pre>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">想像一下：轉換追蹤像店裡的收銀機。沒裝收銀機你也能賣東西，但你不知道哪天賣得好、哪個產品好賣——廣告投放就會變賭博。</div></div>
+<p>2026 還有一個新東西必開：Enhanced Conversions (強化轉換)。原理是使用者完成轉換時，瀏覽器先把 email/phone hash 過再送 Google，比對到登入過 Google 的使用者，補回因為 Cookie 限制而漏掉的轉換。平均回報 +5-15% 轉換，Smart Bidding 也更準。2026/6 起 Enhanced Conversions for web 與 leads 整合成單一開關，設定更簡單。歐盟 (EEA) 與英國使用者必須先開 Consent Mode V2 才能用。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>轉換追蹤必須在花任何廣告費前先設好</li>
+<li>一個轉換要設四欄：名稱、類別、價值、計入次數</li>
+<li>Enhanced Conversions 平均多回報 +5-15% 轉換</li>
+<li>2026/6 起 Enhanced Conversions web + leads 整合成單一開關</li>
+<li>歐盟 / 英國使用者必須先設 Consent Mode V2</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 為什麼轉換追蹤要在投放前先設好？</div><div class="opt">系統會自動扣款</div><div class="opt">沒有轉換資料，Smart Bidding 無法學習、優化無從談起</div><div class="opt">不設會被 Google 鎖帳號</div><div class="answer">✅ 沒有轉換資料，Smart Bidding 無法學習、優化無從談起</div></div>
+<div class="qa"><div class="qtext">Q2: Enhanced Conversions 的主要好處是？</div><div class="opt">廣告會自動打折</div><div class="opt">平均多回報 5-15% 轉換、讓 Smart Bidding 更準</div><div class="opt">廣告位置會自動靠前</div><div class="answer">✅ 平均多回報 5-15% 轉換、讓 Smart Bidding 更準</div></div>
+<div class="qa"><div class="qtext">Q3: Enhanced Conversions 的原理是什麼？</div><div class="opt">用第三方 cookie 跨網站追蹤</div><div class="opt">瀏覽器先把 email/phone hash，再送 Google 比對登入使用者</div><div class="opt">直接寄信問客戶有沒有買</div><div class="answer">✅ 瀏覽器先把 email/phone hash，再送 Google 比對登入使用者</div></div></div></div>
+</div></article>
+</section>
+<section class="chapter" id="C03"><header class="ch-header"><div class="ch-eyebrow">章節 03</div><h2 class="ch-title">關鍵字策略</h2><div class="ch-subtitle">精準的入口</div><div class="ch-meta">4課 · ⏱ ~18 分鐘</div></header>
+<article class="lesson" id="L3.1" data-lid="3.1"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 3.1 課</span><span class="lesson-time">⏱ ~5 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="3.1"><span>已讀</span></label></div><h3 class="lesson-title">關鍵字研究方法</h3><div class="lesson-subtitle">從哪裡找</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>關鍵字研究不是「想字然後丟進工具」，而是反過來：先理解客戶用什麼語言描述問題，再把它變成關鍵字清單。最常見的新手錯，就是只想到「自己怎麼說產品」，忽略「客戶怎麼問」。例如你賣「除蟎機」，但消費者搜「床上有黑點」「過敏 床」也都是強意圖。 工具有四個主力：(1) Google Ads Keyword Planner（內建、免費，看搜尋量區間）；(2) Google Search 自動補完和「相關搜尋」；(3) Search Console（如果你有經營 SEO，可看實際被搜到的字詞）；(4) 競品 SEMrush、Ahrefs（看對手在投什麼字）。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">想像一下：關鍵字研究像偵探調查——不是猜兇手，是收集大量證據（搜尋量、競爭強度、實際搜尋字詞、競品出價）再下結論。</div></div>
+<p>建議按「意圖層次 (intent funnel)」分群：高意圖（含品牌/型號/「購買」「比較」「推薦」「價格」）、中意圖（含問題詞「哪一台好」「ptt」「dcard」）、低意圖（資訊類，「怎麼用」「原理」）。新手建議從高意圖優先，預算有限時別碰低意圖——那些是 SEO 該抓的。</p>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">別只看搜尋量。每月 10 次搜尋的「公司名 + 客訴電話」可能比每月 10,000 次的「除蟎」更有價值，因為前者意圖極強。看 commercial intent、不要被流量數字綁架。</div></div></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>先想「客戶怎麼問」、再想「自己怎麼說」</li>
+<li>主力工具：Keyword Planner、自動補完、Search Console、Ahrefs/SEMrush</li>
+<li>用意圖三層分類：高 / 中 / 低</li>
+<li>新手優先投高意圖、低意圖留給 SEO</li>
+<li>搜尋量不是一切，意圖強度才是預算分配的標準</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 下列哪個是「高意圖」關鍵字？</div><div class="opt">「除蟎機 推薦 ptt」</div><div class="opt">「塵蟎 是什麼」</div><div class="opt">「過敏 原因」</div><div class="answer">✅ 「除蟎機 推薦 ptt」</div></div>
+<div class="qa"><div class="qtext">Q2: 新手做關鍵字研究時，第一步應該是？</div><div class="opt">立刻丟進 Keyword Planner 撈字</div><div class="opt">先理解客戶用什麼語言描述問題</div><div class="opt">抄競品的廣告文</div><div class="answer">✅ 先理解客戶用什麼語言描述問題</div></div>
+<div class="qa"><div class="qtext">Q3: 「每月只有 10 次搜尋」的關鍵字一定不值得投嗎？</div><div class="opt">是，量太低不值得</div><div class="opt">不一定，若意圖極強（如品牌型號 + 購買）仍很有價值</div><div class="opt">看 Google 會不會推薦</div><div class="answer">✅ 不一定，若意圖極強（如品牌型號 + 購買）仍很有價值</div></div></div></div>
+</div></article>
+<article class="lesson" id="L3.2" data-lid="3.2"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 3.2 課</span><span class="lesson-time">⏱ ~5 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="3.2"><span>已讀</span></label></div><h3 class="lesson-title">三種比對類型在 2026 的新意義</h3><div class="lesson-subtitle">broad / phrase / exact</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>關鍵字比對類型 (match type) 決定 Google 把你的關鍵字配對到哪些搜尋字詞。三種：broad match（廣泛比對）、phrase match（詞組比對）、exact match（完全比對）。同樣是 `除蟎機 推薦`，三種寫法在 Google Ads 介面用不同符號區分：</p>
+<pre class="code">Broad      ：除蟎機 推薦
+Phrase     ：&quot;除蟎機 推薦&quot;
+Exact      ：[除蟎機 推薦]</pre>
+<p>Broad 在 2026 的新意義：Google 推薦的預設。AI 會用你的網頁內容、現有關鍵字、出價策略推測意圖，配對到「意義相關但字面不同」的查詢，例如「塵蟎 機器 哪台好」。但要發揮 broad 的價值需要兩個條件——配 Smart Bidding、且過去 30 天至少 30+ 轉換。沒有這兩個條件，broad 會把錢燒在不相關的查詢上。 Phrase 在 2026 經歷大改版：吸收了原本的 modified broad，現在是「意圖比對」——意思相同即可，字序可以變、可以加前後字。例如 phrase `&quot;除蟎機 推薦&quot;` 會比對到「2026 除蟎機 推薦 ptt」「推薦的除蟎機品牌」。 Exact 仍是最緊的控制，但也有 close variants（拼錯、單複數、語序微調）。CTR 通常最高，因為意圖最對，是新手最值得熟悉的類型。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">想像一下：Exact = 自己挑食材；Phrase = 給廚師你的口味偏好；Broad = 直接點「主廚推薦」。AI 越強，主廚推薦越能信任，但要主廚先吃過你家的菜（30+ 轉換訓練資料）。</div></div></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>三種比對：broad、phrase、exact</li>
+<li>Broad 2026 = Google 預設，需配 Smart Bidding + 30+ 月轉換</li>
+<li>Phrase 已吸收 modified broad，現為「意圖比對」</li>
+<li>Exact 仍是最緊的控制，但有 close variants</li>
+<li>新手 60 天內：phrase + exact 起步、累積資料</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 寫法 `&quot;除蟎機 推薦&quot;` 是哪種比對類型？</div><div class="opt">Broad</div><div class="opt">Phrase</div><div class="opt">Exact</div><div class="answer">✅ Phrase</div></div>
+<div class="qa"><div class="qtext">Q2: 要安全使用 broad match，最重要的兩個條件是？</div><div class="opt">預算很大 + 有很多廣告群組</div><div class="opt">配 Smart Bidding + 過去 30 天 30+ 轉換</div><div class="opt">用人工出價 + 多寫關鍵字</div><div class="answer">✅ 配 Smart Bidding + 過去 30 天 30+ 轉換</div></div>
+<div class="qa"><div class="qtext">Q3: 對一個剛開帳戶、月轉換還不到 10 的新手，建議用哪種比對？</div><div class="opt">Broad 為主</div><div class="opt">Phrase + Exact 起步、累積資料</div><div class="opt">直接開 AI Max</div><div class="answer">✅ Phrase + Exact 起步、累積資料</div></div></div></div>
+</div></article>
+<article class="lesson" id="L3.3" data-lid="3.3"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 3.3 課</span><span class="lesson-time">⏱ ~4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="3.3"><span>已讀</span></label></div><h3 class="lesson-title">為什麼 broad match 變成預設推薦</h3><div class="lesson-subtitle">Google 為何翻轉建議</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>如果你 2020 年聽過任何 PPC 教學，幾乎都會說「絕對不要用 broad match，它會燒錢」。到了 2026，Google 自己把 broad 推為預設，這個 180 度翻轉不是憑空。背後的轉變是 AI——尤其是 Smart Bidding 對「意圖訊號」的解讀能力。 舊版的 broad 只看「字面相關」，會把 `除蟎機` 配對到「掃地機器人」「除濕機」「機械手錶 ptt」，因為都有「機」字。新版的 broad 用 LLM 級的語意理解 + 你帳戶的歷史轉換資料 + 即時的拍賣信號，比對到「真正可能買的人」。Google 內部資料顯示，broad + Smart Bidding 的組合在「曝光不浪費」這指標上已和 phrase 差不多，但發掘長尾關鍵字的能力大幅領先。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">想像一下：以前的 broad 是亂槍打鳥；現在的 broad 是給狙擊手一張「目標清單 + 戰場地圖」，他自己找最佳時機開槍。差別在訓練資料和指令清晰度。</div></div>
+<p>但 broad 不是萬靈丹。沒有 Smart Bidding、沒有 30+ 月轉換、沒有寫好的轉換追蹤，broad 還是會燒錢。所以「Google 推薦 broad」這句話有完整的前提條件——你要先把基礎打好。否定關鍵字管理 (negative keywords) 變得更重要，這個下一課會深入。</p>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">三條件未滿（轉換追蹤、Smart Bidding、30+ 月轉換）就硬上 broad，平均會浪費 30-50% 預算。先把資料層做好。</div></div></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>Google 推薦 broad 的原因是 Smart Bidding 對意圖訊號的解讀力大躍進</li>
+<li>新版 broad 用語意理解 + 帳戶資料 + 即時信號</li>
+<li>Broad + Smart Bidding 開發長尾關鍵字能力強</li>
+<li>前提條件：轉換追蹤 ✓、Smart Bidding ✓、30+ 月轉換 ✓</li>
+<li>條件未滿用 broad，平均浪費 30-50% 預算</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 為什麼 Google 從反對 broad 變成推薦 broad？</div><div class="opt">broad 變便宜了</div><div class="opt">Smart Bidding 對意圖訊號的解讀力大幅提升</div><div class="opt">因為使用者懶得寫詳細關鍵字</div><div class="answer">✅ Smart Bidding 對意圖訊號的解讀力大幅提升</div></div>
+<div class="qa"><div class="qtext">Q2: 要用 broad 必須先具備哪三個條件？</div><div class="opt">大預算、多廣告、多素材</div><div class="opt">完整轉換追蹤、Smart Bidding、30+ 月轉換</div><div class="opt">老帳戶、信用卡綁定、員工 5 人以上</div><div class="answer">✅ 完整轉換追蹤、Smart Bidding、30+ 月轉換</div></div>
+<div class="qa"><div class="qtext">Q3: broad match 在 2026 還是會燒錢嗎？</div><div class="opt">不會，AI 已完美</div><div class="opt">會，前提條件未滿時平均浪費 30-50% 預算</div><div class="opt">broad 已不存在</div><div class="answer">✅ 會，前提條件未滿時平均浪費 30-50% 預算</div></div></div></div>
+</div></article>
+<article class="lesson" id="L3.4" data-lid="3.4"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 3.4 課</span><span class="lesson-time">⏱ ~5 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="3.4"><span>已讀</span></label></div><h3 class="lesson-title">否定關鍵字管理</h3><div class="lesson-subtitle">AI 時代最重要的防禦動作</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>否定關鍵字 (negative keywords) 在 broad match + AI Max 時代從「次要工作」變成「最重要的防禦動作」。原因很簡單——broad 會自動拓展查詢，AI Max 會自動擴大語意比對，你不主動排除，廣告就會被配到一堆「跟你的業務有關但完全不可能轉換」的搜尋。</p>
+<pre class="code">新增否定字流程：
+1. 工具與設定 → 規劃 → 否定關鍵字清單
+2. 建立帳戶級主清單（如 &quot;免費&quot;、&quot;二手&quot;、&quot;工作&quot;、&quot;職缺&quot;）
+3. 在每個活動「否定關鍵字」分頁套用清單
+4. 每週查搜尋字詞報告 → 加新發現的否定字</pre>
+<p>真正的陷阱不是「完全無關的查詢」（那種一眼看得出），是「幾乎相關但不會轉換」的查詢。例如賣「企業除蟎服務」，「除蟎機 哪台」的搜尋者是要自己買機器、不是請你來服務。這種「同領域不同意圖」是預算殺手。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">想像一下：否定關鍵字像免疫系統——不是攻擊看得見的敵人，是攔截那些看似正常但會慢慢蛀蝕你的訊號。每週審查就是定期健檢。</div></div>
+<p>業界研究分析 290 萬個 PPC 帳戶，前 5% 表現帳戶的否定字密度是平均的 **3.4 倍**。建議節奏：高花費活動每週審、其他活動每兩週審。否定字最好用 phrase match 為主，exact 用於精準排除，避免用 broad 否定字（會誤殺）。最後，建立「帳戶級主否定清單」+「活動級調整清單」雙層管理。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>broad + AI Max 時代，否定字是最重要的防禦工作</li>
+<li>真正的陷阱是「幾乎相關但不會轉換」的查詢</li>
+<li>高花費活動每週審、其他每兩週審</li>
+<li>推薦使用 phrase match 為主、exact 精準排除、避免 broad 否定字</li>
+<li>前 5% 表現帳戶的否定字密度是平均的 3.4 倍</li>
+<li>帳戶級主清單 + 活動級調整清單雙層管理</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 否定關鍵字最主要的功能是？</div><div class="opt">提高 CTR 排名</div><div class="opt">排除不想被觸發的搜尋字詞</div><div class="opt">自動產生新的廣告</div><div class="answer">✅ 排除不想被觸發的搜尋字詞</div></div>
+<div class="qa"><div class="qtext">Q2: 在 broad + AI Max 時代，否定字審查的建議節奏是？</div><div class="opt">一年一次就夠</div><div class="opt">高花費每週、其他每兩週</div><div class="opt">不需要審</div><div class="answer">✅ 高花費每週、其他每兩週</div></div>
+<div class="qa"><div class="qtext">Q3: 你賣「企業除蟎服務」，搜尋字詞報告出現「除蟎機 哪台 推薦」，你應該？</div><div class="opt">加大出價，這是高意圖</div><div class="opt">把「除蟎機」加進否定字清單，這是要自己買機器的意圖</div><div class="opt">不用處理</div><div class="answer">✅ 把「除蟎機」加進否定字清單，這是要自己買機器的意圖</div></div></div></div>
+</div></article>
+</section>
+<section class="chapter" id="C04"><header class="ch-header"><div class="ch-eyebrow">章節 04</div><h2 class="ch-title">廣告文案 RSA</h2><div class="ch-subtitle">讓人點</div><div class="ch-meta">4課 · ⏱ ~16 分鐘</div></header>
+<article class="lesson" id="L4.1" data-lid="4.1"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 4.1 課</span><span class="lesson-time">⏱ ~4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="4.1"><span>已讀</span></label></div><h3 class="lesson-title">什麼是 RSA 多元搜尋廣告</h3><div class="lesson-subtitle">取代舊版廣告的格式</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>RSA (Responsive Search Ads，多元搜尋廣告) 是 2022 年起 Google 唯一支援的新建搜尋廣告格式。在那之前是 ETA (Expanded Text Ads)——廣告主自己寫好 3 個標題、2 個描述，固定組合。RSA 改變遊戲規則：你提供最多 15 個標題、4 個描述，Google AI 即時組合出最適合當下查詢的版本。 RSA 的核心邏輯是「測試」。每次有人搜尋，系統挑 3 個標題 + 2 個描述組成一則廣告。長期下來，AI 知道哪些組合對哪種搜尋字詞、裝置、時段表現最好。同樣的廣告群組，對「除蟎機 推薦」和「除蟎機 dyson 比較」可能會跑出完全不同的標題組合。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">想像一下：ETA 像穿固定西裝出席每個場合；RSA 像衣櫃裡 15 件上衣 + 4 條褲子，系統根據今天的場合自動搭配。</div></div>
+<p>Google 公開過數據：原本只有 1 個 RSA 的廣告群組加到 2 個，平均轉換 +6.6%；加到 3 個，再 +3.7%。這不是因為廣告變多曝光分到多，是因為 AI 多了素材組合空間。但別硬塞 15 個標題湊數——研究指出 6-10 個高品質標題效果優於 15 個普通標題。</p>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">還在跑舊版 ETA 的活動？Google 已不再支援 ETA 的編輯與新建，建議盡快遷移到 RSA。RSA 廣告強度 (Ad Strength) 在 2026 也已綁定到某些自動化建議的提供範圍。</div></div></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>RSA 是 2022 起唯一可新建的搜尋廣告格式，ETA 已停</li>
+<li>最多 15 個標題 + 4 個描述，AI 即時組合</li>
+<li>一個廣告群組加到 2 個 RSA → 轉換 +6.6%；加到 3 個 → 再 +3.7%</li>
+<li>6-10 個高品質標題優於 15 個普通標題</li>
+<li>不同搜尋字詞會看到不同的標題組合</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: RSA 一個廣告最多可以放幾個標題？</div><div class="opt">3 個</div><div class="opt">10 個</div><div class="opt">15 個</div><div class="answer">✅ 15 個</div></div>
+<div class="qa"><div class="qtext">Q2: 一個廣告群組從 1 個 RSA 加到 2 個 RSA，平均轉換變化？</div><div class="opt">沒差</div><div class="opt">+6.6%</div><div class="opt">-10%</div><div class="answer">✅ +6.6%</div></div>
+<div class="qa"><div class="qtext">Q3: 寫 RSA 標題的建議是？</div><div class="opt">硬塞滿 15 個湊數</div><div class="opt">寫 6-10 個高品質、各有不同訊息的標題</div><div class="opt">把同一句寫 15 遍</div><div class="answer">✅ 寫 6-10 個高品質、各有不同訊息的標題</div></div></div></div>
+</div></article>
+<article class="lesson" id="L4.2" data-lid="4.2"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 4.2 課</span><span class="lesson-time">⏱ ~5 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="4.2"><span>已讀</span></label></div><h3 class="lesson-title">撰寫高品質標題與描述</h3><div class="lesson-subtitle">6-10 個的黃金法則</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>好的 RSA 標題不是「全部寫滿就好」，而是「每個標題說不同的事」。Google AI 的組合演算法假設你提供的標題是多樣化的選項池；如果你寫 10 個都在講同一個賣點，AI 沒得選、組合也不會更好。</p>
+<pre class="code">標題佈局建議（6-10 個）：
+1-2 個 ：核心關鍵字 / 主訴求      （除蟎機推薦 / 專業除蟎服務）
+2-3 個 ：賣點 / 差異化             （台灣製造 / 24 小時到府 / 醫師推薦）
+1-2 個 ：促銷 / 急迫              （限時 8 折 / 免運 / 本月底前）
+1-2 個 ：信任元素                 （5 萬+ 客戶選用 / 五星評價）
+1 個   ：CTA 行動呼籲             （立即試用 / 線上免費諮詢）</pre>
+<p>標題最多 30 個字元，每個字元都算（中文 1 字算 2 元）。所以中文標題實際大約 15 個中文字。描述上限 90 字元（約 45 中文字）。描述空間多一些，可以鋪墊「為什麼選你」+「具體 CTA」。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">想像一下：寫 RSA 像準備求職履歷——同一個人，但要展現不同面向（技能、人格、成績、推薦人）。AI 是面試官，自己挑要看哪面。</div></div>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">別寫「業界第一」「最便宜」這種無法佐證的字眼——Google 政策會擋。要不就拿出數字（「8 年市場銷量第一」），要不就改寫成具體優勢（「比上一代省電 30%」）。</div></div></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>每個標題說不同的事，給 AI 多樣化選項池</li>
+<li>標題上限 30 字元（約 15 中文字），描述 90 字元（約 45 中文字）</li>
+<li>建議佈局：核心 + 差異 + 促銷 + 信任 + CTA 五類</li>
+<li>「最便宜」「業界第一」沒佐證 = Google 會擋</li>
+<li>6-10 個高品質 &gt; 15 個重複</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: RSA 標題上限是幾個字元？</div><div class="opt">15</div><div class="opt">30</div><div class="opt">90</div><div class="answer">✅ 30</div></div>
+<div class="qa"><div class="qtext">Q2: 為什麼每個標題要寫「不同的事」？</div><div class="opt">公司規定</div><div class="opt">AI 組合演算法需要多樣化選項才能找最佳組合</div><div class="opt">Google 會收更多廣告費</div><div class="answer">✅ AI 組合演算法需要多樣化選項才能找最佳組合</div></div>
+<div class="qa"><div class="qtext">Q3: 下列哪個標題會被 Google 政策擋下？</div><div class="opt">「8 年市場銷量第一品牌」</div><div class="opt">「比上一代省電 30%」</div><div class="opt">「業界最便宜，保證最低」</div><div class="answer">✅ 「業界最便宜，保證最低」</div></div></div></div>
+</div></article>
+<article class="lesson" id="L4.3" data-lid="4.3"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 4.3 課</span><span class="lesson-time">⏱ ~4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="4.3"><span>已讀</span></label></div><h3 class="lesson-title">釘選 (Pinning) 的時機與風險</h3><div class="lesson-subtitle">用錯會被 AI 打趴</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>釘選 (Pinning) 是 RSA 裡可以「指定某個標題只能出現在位置 1 / 2 / 3」的功能。在過去常被當成「保留控制權」的安全網——「至少品牌名一定要出現」。但在 2026 Google 已明確建議：盡量少用 pin，只在「特定訊息必須出現在特定位置」時才用。 為什麼？因為釘選會大幅縮減 AI 可組合的版本數。假設你有 10 個標題，AI 理論上能組 720 種前 3 標題的排列；如果你把 5 個都釘住，組合可能剩不到 20 種。AI 沒空間學，結果就是廣告表現變差、廣告強度被評為 Poor。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">想像一下：釘選像綁手綁腳上場拳擊——你的揮拳路徑變少，對手（AI）更容易預測。</div></div>
+<pre class="code">合理的釘選場景：
+✅ 法規要求：藥品名必須出現在標題 1
+✅ 品牌訊息：品牌名固定釘 H1
+✅ 季節：聖誕檔期需要固定強調「聖誕特賣」
+❌ 「以防萬一」釘整堆——AI 直接放棄學習</pre>
+<p>釘選還有一個技巧：可以同位置釘多個。例如把 3 個標題都釘到「位置 1」，AI 會從這 3 個裡挑最好的擺在 H1。這比只釘 1 個的限制小很多。</p>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">釘選太多最直接的後果是 Ad Strength 從 Excellent 掉到 Poor，連帶影響你的部分自動化建議與資產表現報告的解讀。</div></div></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>釘選會縮減 AI 可組合的版本數，影響表現</li>
+<li>2026 建議：只在「特定訊息必須在特定位置」時才釘</li>
+<li>合理場景：法規要求、品牌訊息、季節活動</li>
+<li>技巧：同位置可釘多個，限制較小</li>
+<li>釘太多會讓 Ad Strength 掉到 Poor</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 釘選 (Pinning) 的副作用是？</div><div class="opt">廣告會自動加價</div><div class="opt">縮減 AI 可組合的版本數，影響表現</div><div class="opt">廣告群組會被停用</div><div class="answer">✅ 縮減 AI 可組合的版本數，影響表現</div></div>
+<div class="qa"><div class="qtext">Q2: 下列哪個情境是「合理使用釘選」？</div><div class="opt">法規要求藥品名必須出現在標題 1</div><div class="opt">因為焦慮所以把所有標題都釘住</div><div class="opt">因為文案有 10 個就釘 9 個</div><div class="answer">✅ 法規要求藥品名必須出現在標題 1</div></div>
+<div class="qa"><div class="qtext">Q3: 想釘「品牌名」到位置 1 但保留一點變化，可以怎麼做？</div><div class="opt">只能釘一個</div><div class="opt">把 2-3 個包含品牌名的標題都釘到位置 1，讓 AI 從中挑</div><div class="opt">釘到位置 2 比較好</div><div class="answer">✅ 把 2-3 個包含品牌名的標題都釘到位置 1，讓 AI 從中挑</div></div></div></div>
+</div></article>
+<article class="lesson" id="L4.4" data-lid="4.4"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 4.4 課</span><span class="lesson-time">⏱ ~5 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="4.4"><span>已讀</span></label></div><h3 class="lesson-title">廣告強度與資產表現報告</h3><div class="lesson-subtitle">怎麼看數據改文案</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>廣告強度 (Ad Strength) 是 Google 給每個 RSA 的 1-5 分綜合評分：Poor / Average / Good / Excellent。它看的是標題數量、標題多樣性、釘選程度、是否包含關鍵字、描述完整度。雖然它不直接決定 Ad Rank，但 Excellent 的 RSA 平均比 Poor 的多 12% 轉換。</p>
+<pre class="code">如何看 Ad Strength：
+廣告 → 點進 RSA → 右側面板「廣告強度」
+系統會列出可改善項目：「新增 4 個獨特標題」「移除釘選」「加更多關鍵字到標題」</pre>
+<p>資產表現報告 (Asset Performance Report) 是 2026 強化的功能——現在提供「每個標題等級」的 Clicks、Conversions、Impressions 資料。每個標題會被評為 Low / Good / Best。</p>
+<pre class="code">操作節奏：
+1. 等 RSA 跑滿 500-1000 次曝光
+2. 看資產表現報告，找出評為 Low 的標題
+3. 換掉 Low 標題（保留 Good/Best，舊資料延續）
+4. 每月檢查、每個 RSA 改 2-3 個元素</pre>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">想像一下：資產表現報告像你寫文案的「考卷」——AI 幫你改完還圈出哪題答錯。一直不看就只能瞎猜。</div></div>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">不要一次大改整個 RSA。每月只換 2-3 個元素 (incremental update)，這樣可以對照前後表現、知道哪個改動有效。砍掉重練會丟失整段歷史資料。</div></div></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>Ad Strength 分 Poor / Average / Good / Excellent</li>
+<li>Excellent 的 RSA 平均比 Poor 多 12% 轉換</li>
+<li>資產表現報告現在提供每個標題的 clicks / conversions</li>
+<li>標題評為 Low 通常在 500-1000 次曝光後可確認</li>
+<li>每月檢查、每個 RSA 改 2-3 個元素、不要砍掉重練</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: Ad Strength 評為 Excellent 的 RSA 平均比 Poor 多多少轉換？</div><div class="opt">約 3%</div><div class="opt">約 12%</div><div class="opt">約 50%</div><div class="answer">✅ 約 12%</div></div>
+<div class="qa"><div class="qtext">Q2: 看到某個標題被資產表現報告評為 Low，怎麼處理？</div><div class="opt">立刻砍掉整個 RSA 重寫</div><div class="opt">換掉那 1-2 個 Low 標題，保留其他</div><div class="opt">加更多釘選</div><div class="answer">✅ 換掉那 1-2 個 Low 標題，保留其他</div></div>
+<div class="qa"><div class="qtext">Q3: 多少曝光量後，標題的 Low/Good/Best 評估才比較可信？</div><div class="opt">50 次以內</div><div class="opt">500-1000 次</div><div class="opt">至少 1,000,000 次</div><div class="answer">✅ 500-1000 次</div></div></div></div>
+</div></article>
+</section>
+<section class="chapter" id="C05"><header class="ch-header"><div class="ch-eyebrow">章節 05</div><h2 class="ch-title">出價策略</h2><div class="ch-subtitle">讓錢花在刀口上</div><div class="ch-meta">5課</div></header>
+<article class="lesson" id="L5.1" data-lid="5.1"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 5.1 課</span><span class="lesson-time">⏱ 5 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="5.1"><span>已讀</span></label></div><h3 class="lesson-title">手動 vs 智慧出價</h3><div class="lesson-subtitle">為什麼 2026 不該再手動</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>2026 年的 Google Ads，每一場拍賣都在 100 到 300 毫秒之間完成，而 AI 在這短短的時間內，處理超過 7,000 萬個信號 (signals)：使用者的裝置、時段、地理位置、過往購買行為、瀏覽器、甚至滑鼠移動模式。要靠人類手動出價 (Manual CPC) 去贏這場戰爭，已經不切實際。 手動出價的本質，是你給每個關鍵字一個固定的 Max CPC，無論什麼人、什麼時段、什麼裝置都用同一個價。但實際上，一個「保溫瓶」在週末晚上手機搜尋的價值，可能是平日早上桌機的 3 倍——這些細節只有 AI 才掌握得住。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">把手動出價想成「司機每公里付一樣的油錢」，把智慧出價 (Smart Bidding) 想成「司機告訴你目標油費，剩下的他自己加減速」。後者讓 AI 在價值高的時刻多出價、價值低的時候省下來。</div></div>
+<div class="qa"><div class="qtext">Q1 2026 的官方數據顯示，使用 tROAS 的廣告主平均比 Manual CPC 強 38%。如果你還在手動出價，等於是用算盤跟對手的量子電腦比賽。本章後面四課，我們會把四種主流智慧出價策略一個個拆開講。</div></div></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>智慧出價 (Smart Bidding) 是 2026 預設操作模式，每場拍賣處理 70M+ 信號</li>
+<li>手動出價無法因應裝置、時段、受眾的價值差異</li>
+<li>拍賣在 100-300 毫秒內完成，人不可能即時介入</li>
+<li>主流四種智慧出價：tCPA、tROAS、Max Conversions、Max Conversion Value</li>
+<li>tROAS 平均比 Manual CPC 強 38%（Q1 2026 數據）</li>
+<li>仍可選手動的情況：極小預算 + 學習測試帳戶</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 為什麼 2026 不建議用手動出價？</div><div class="opt">因為手動成本比較高</div><div class="opt">因為 AI 在 100-300ms 內處理 70M+ 信號，人類無法跟上</div><div class="answer">✅ 正解</div><div class="opt">因為 Google 已取消手動出價功能</div></div>
+<div class="qa"><div class="qtext">Q2: 智慧出價的核心優勢是什麼？</div><div class="opt">把每天預算花得最快</div><div class="opt">依拍賣當下的信號動態調整出價</div><div class="answer">✅ 正解</div><div class="opt">自動產生廣告文案</div></div>
+<div class="qa"><div class="qtext">Q3: Q1 2026 數據顯示，tROAS 平均比 Manual CPC 強多少？</div><div class="opt">12%</div><div class="opt">38%</div><div class="answer">✅ 正解</div><div class="opt">70%</div></div></div></div>
+</div></article>
+<article class="lesson" id="L5.2" data-lid="5.2"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 5.2 課</span><span class="lesson-time">⏱ 5 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="5.2"><span>已讀</span></label></div><h3 class="lesson-title">目標 CPA (tCPA)</h3><div class="lesson-subtitle">怎麼設、容易踩什麼雷</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>目標 CPA (Target CPA, tCPA) 的白話翻譯是：「我每拿一個轉換 (conversion) 願意花 X 元，AI 你幫我用這個成本拿到最多轉換。」AI 在每場拍賣即時調整出價，有時 50 元、有時 200 元，但長期平均會落在你設的目標附近。 啟用門檻：過去 30 天至少 **30 個轉換**。資料少於這個量，AI 沒辦法學出穩定的模型，結果會劇烈波動。如果你還沒到 30 轉換，先用 Max Conversions（5.4 課會講）累積數據。</p>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">**最常見的雷**：把 tCPA 設得比歷史 CPA 低很多。例如歷史 CPA 是 800 元，你直接設 400 元——AI 會壓低出價來符合目標，結果曝光暴跌，最後是「省了 CPA、丟了量」。正確做法：從歷史 CPA 開始，每 2 週調降 10-15%，觀察轉換量是否還撐得住。</div></div>
+<p>舉個實際情境：一家補習班過去 30 天拿到 45 個諮詢，總花費 36,000 元，平均 CPA = 800 元。第一步，把 tCPA 設 800 元，觀察一週；如果穩定，下調到 720 元（-10%）；再穩定，下到 650 元。這樣 AI 有空間學習，量不會崩盤。 適用場景：明確 CPA 目標、潛在客戶 (lead gen) 型生意、B2B 諮詢、補習班、課程報名等不容易算到「成交金額」的活動。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>tCPA = 以指定 CPA 取得最多轉換的智慧出價策略</li>
+<li>門檻：過去 30 天 **30+ 轉換**</li>
+<li>雷區：tCPA 設得比歷史 CPA 低 → 曝光被壓死</li>
+<li>正確做法：從歷史 CPA 起步，每 2 週調 -10% 至 -15%</li>
+<li>學習期：1-2 週，期間數據不要當決策依據</li>
+<li>適合：lead gen、B2B、課程報名、不易算成交額的轉換</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 啟用 tCPA 的最低轉換門檻是？</div><div class="opt">過去 7 天 10 個</div><div class="opt">過去 30 天 30 個</div><div class="answer">✅ 正解</div><div class="opt">過去 90 天 50 個</div></div>
+<div class="qa"><div class="qtext">Q2: 你的歷史 CPA 是 1,000 元，老闆說「降到 500 元」。你應該？</div><div class="opt">馬上把 tCPA 設 500</div><div class="opt">從 1,000 起步，每 2 週調降 10-15%</div><div class="answer">✅ 正解</div><div class="opt">把預算砍半</div></div>
+<div class="qa"><div class="qtext">Q3: 下列哪個活動最適合用 tCPA？</div><div class="opt">銷售毛利差異大的電商</div><div class="opt">補習班諮詢表單（每筆價值相近）</div><div class="answer">✅ 正解</div><div class="opt">沒有轉換追蹤的形象活動</div></div></div></div>
+</div></article>
+<article class="lesson" id="L5.3" data-lid="5.3"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 5.3 課</span><span class="lesson-time">⏱ 5 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="5.3"><span>已讀</span></label></div><h3 class="lesson-title">目標 ROAS (tROAS)</h3><div class="lesson-subtitle">電商必學</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>目標 ROAS (Target ROAS, tROAS) 把焦點從「成本」換成「報酬率」。ROAS = 廣告帶來的營收 ÷ 廣告花費。如果你花 100 元帶來 500 元的營收，ROAS = 500%（或寫成 5）。tROAS 跟 AI 說：「以這個報酬率為目標，幫我拉到最多營收。」 啟用門檻：過去 30 天 **50+ 轉換 + 帶轉換值 (conversion value)**。tROAS 比 tCPA 多一個「值」的維度，所以資料量需求高 1.5 倍。沒傳值的活動，這策略對你沒意義。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">為什麼電商必學？因為一個賣家可能同時賣 200 元的襪子和 8,000 元的羽絨外套。tCPA 會把兩種轉換當一樣，tROAS 才會在「外套搜尋」上多出 5 倍價錢去贏拍賣。</div></div>
+<p>實際情境：一家保養品電商，過去 30 天有 80 個轉換、總營收 240,000 元、花費 48,000 元 → 平均 ROAS = 500%。設 tROAS 500% 起跑，AI 開始學；學習期過後，毛利能撐就拉高到 600%（讓 AI 只挑高價值流量），想要更多訂單就降到 400%（換量）。</p>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">跟 tCPA 一樣的雷：第一天就設超高 ROAS（例如歷史 5x、設 10x）會讓 AI 不敢出價，整個帳戶冷掉。Q1 2026 數據：tROAS 平均比 Manual CPC 強 38%，前提是給它合理的學習空間。</div></div></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>tROAS = 以指定報酬率為目標的智慧出價</li>
+<li>門檻：過去 30 天 **50+ 轉換 + 必須傳轉換值**</li>
+<li>公式：ROAS = 營收 ÷ 廣告花費</li>
+<li>適合：電商（毛利差異大）、有價值的 lead</li>
+<li>雷區：起步就設超高 ROAS → 曝光冷掉</li>
+<li>提高 tROAS → 量變少、品質提高；降低 → 量變多、品質下降</li>
+<li>2026 Q1 數據：比 Manual CPC 平均強 38%</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: tROAS 比 tCPA 多需要什麼條件？</div><div class="opt">更高的預算</div><div class="opt">必須傳轉換值 (conversion value)</div><div class="answer">✅ 正解</div><div class="opt">必須關掉 AI Max</div></div>
+<div class="qa"><div class="qtext">Q2: 電商歷史 ROAS = 400%，老闆想衝量，你會？</div><div class="opt">把 tROAS 設 600%</div><div class="opt">把 tROAS 設 300%</div><div class="answer">✅ 正解</div><div class="opt">改回 Manual CPC</div></div>
+<div class="qa"><div class="qtext">Q3: tROAS 的最低轉換門檻？</div><div class="opt">30 個</div><div class="opt">50 個</div><div class="answer">✅ 正解</div><div class="opt">100 個</div></div></div></div>
+</div></article>
+<article class="lesson" id="L5.4" data-lid="5.4"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 5.4 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="5.4"><span>已讀</span></label></div><h3 class="lesson-title">最大化轉換 (Max Conversions)</h3><div class="lesson-subtitle">新活動的起手式</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>Maximize Conversions（最大化轉換）的白話翻譯是：「把今天的預算花完，幫我拿到最多轉換。」沒有 CPA 目標、沒有 ROAS 目標，AI 只有一個任務——把錢花光、量極大化。 為什麼這是新活動的起手式？因為新活動沒有歷史資料，達不到 tCPA 的 30 轉換門檻、達不到 tROAS 的 50 轉換門檻。Max Conversions 不需要這些，AI 會用全網信號去推測哪些查詢可能轉換，先讓你拿到第一批數據。</p>
+<div class="hint stop"><span class="hint-icon">🛑</span><div class="hint-body">**最大風險**：它會把預算花光，不管當天有沒有高品質流量。如果你的市場規模小、出價競爭激烈，Max Conversions 可能會去買「邊角」流量，CPA 飆升。對策：搭配「最高 CPC 上限」(Maximum CPC bid limit)，給 AI 一個天花板，例如「不准單次點擊出超過 80 元」。</div></div>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">把 Max Conversions 想成「請新員工跑業務」——他不知道哪個客戶會成交，所以他全部都跑。等他跑了 30 個成交、知道哪種客戶值錢，再換成 tCPA（給他成本目標）或 tROAS（給他報酬率目標）。</div></div>
+<p>標準操作流程：新活動 → 開 Max Conversions → 累積 30-60 轉換（通常 2-4 週）→ 切到 tCPA。預算建議：每天至少跑到能拿 3-5 個轉換的水位，否則學習太慢。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>Max Conversions = 把預算花光、最大化轉換量</li>
+<li>不需要歷史轉換門檻，新活動可直接用</li>
+<li>會把每天預算花完，可能買到低品質流量</li>
+<li>對策：加 Max CPC bid limit 限制單次點擊上限</li>
+<li>標準流程：開 Max Conversions → 累積 30-60 轉換 → 切 tCPA</li>
+<li>預算建議：每天 3-5 個轉換的水位</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 哪個情境最適合 Max Conversions？</div><div class="opt">已有 200 個歷史轉換的成熟活動</div><div class="opt">全新活動、沒有歷史資料</div><div class="answer">✅ 正解</div><div class="opt">電商旺季想拉 ROAS</div></div>
+<div class="qa"><div class="qtext">Q2: Max Conversions 的最大風險？</div><div class="opt">不會花預算</div><div class="opt">把預算花光，買到低品質流量</div><div class="answer">✅ 正解</div><div class="opt">必須設轉換值</div></div>
+<div class="qa"><div class="qtext">Q3: 累積多少轉換後可切換到 tCPA？</div><div class="opt">5-10 個</div><div class="opt">30-60 個</div><div class="answer">✅ 正解</div><div class="opt">200+ 個</div></div></div></div>
+</div></article>
+<article class="lesson" id="L5.5" data-lid="5.5"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 5.5 課</span><span class="lesson-time">⏱ 5 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="5.5"><span>已讀</span></label></div><h3 class="lesson-title">切換出價策略的時機</h3><div class="lesson-subtitle">3 週 + 60 轉換規則</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>出價策略不是「設了就放著」的東西，但也不是「想換就換」。每次切換，AI 都會進入 1-2 週的學習期 (learning period)，期間出價會浮動、轉換可能下降。所以切換前要有理由、切換後要給時間。 業界共識的安全切換條件：**距離上次切換滿 3 週、且累積至少 60 個轉換**。這個「3 週 + 60 轉換 runway」讓 AI 把上一個策略學完，也讓你有足夠數據判斷該不該動。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">把切換出價想成「轉學」——剛轉到新學校的學生，前兩週成績一定掉，不是因為他變笨，是因為他在適應。如果一直轉學，永遠看不到他真正的能力。</div></div>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">切換時最常見的錯誤：看到「這週 CPA 變高」就慌張切回去。學習期內的數據不算數，至少給 14 天再判斷。</div></div>
+<p>什麼時候該主動切？(a) 達到下一策略的資料門檻；(b) 商業目標變了（從衝量改為控成本）；(c) 帳戶傳了「轉換值」之後可以從 tCPA 升級到 tROAS；(d) 活動學不動超過 4 週、明顯 underperform。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>切換出價策略的安全條件：**距上次切換 3 週 + 累積 60 轉換**</li>
+<li>每次切換有 1-2 週學習期，期間數據不算數</li>
+<li>不要因為一週數據變差就切回去</li>
+<li>決策流程：</li>
+<li>1. 沒有轉換資料 → Max Conversions</li>
+<li>2. 累積 30 轉換 + 有明確 CPA 目標 → tCPA</li>
+<li>3. 累積 50 轉換 + 傳轉換值 + 是電商 → tROAS</li>
+<li>4. 商業目標變更（如旺季衝量）→ 重新評估</li>
+<li>切換前先檢查：是不是真的需要切？還是只是學習期沒過完？</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 切換出價策略的安全門檻？</div><div class="opt">1 週 + 10 轉換</div><div class="opt">3 週 + 60 轉換</div><div class="answer">✅ 正解</div><div class="opt">任何時候都可以切</div></div>
+<div class="qa"><div class="qtext">Q2: 切到新策略後第 5 天，CPA 飆高 30%，你應該？</div><div class="opt">立刻切回去</div><div class="opt">等學習期過完（至少 14 天）再判斷</div><div class="answer">✅ 正解</div><div class="opt">把預算砍半</div></div>
+<div class="qa"><div class="qtext">Q3: 帳戶累積 80 轉換 + 開始傳轉換值 + 是電商，目前用 tCPA。下一步？</div><div class="opt">維持 tCPA</div><div class="opt">評估切到 tROAS</div><div class="answer">✅ 正解</div><div class="opt">切回 Max Conversions</div></div></div></div>
+</div></article>
+</section>
+<section class="chapter" id="C06"><header class="ch-header"><div class="ch-eyebrow">章節 06</div><h2 class="ch-title">品質分數</h2><div class="ch-subtitle">你的 CPC 為什麼比別人貴</div><div class="ch-meta">3課</div></header>
+<article class="lesson" id="L6.1" data-lid="6.1"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 6.1 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="6.1"><span>已讀</span></label></div><h3 class="lesson-title">品質分數三大因素</h3><div class="lesson-subtitle">Quality Score 怎麼算</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>品質分數 (Quality Score, QS) 是 Google 給每個關鍵字一個 1-10 的評分。它不是直接決定排名的指標，但它是 Ad Rank 公式中的關鍵變數：**Ad Rank = Max CPC × Quality Score + 資產影響 + 拍賣當下情境**。同樣出 50 元，QS 8 的廣告排名可以贏 QS 4 的對手出 100 元。 QS 由三個因素組成：(1) **預期 CTR (Expected Click-Through Rate)** — Google 內部跨廣告主歷史比較，已正規化位置；(2) **廣告相關性 (Ad Relevance)** — 你的廣告文案與搜尋意圖的吻合度；(3) **到達網頁體驗 (Landing Page Experience)** — 頁面相關性 + 透明度 + 導覽便利。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">把 QS 想成「房東給租客打分數」：你準時付租、整潔、不吵——QS 高，房東願意調低租金（CPC）甚至優先給你好位置（排名）。反之，QS 4 的廣告主等於是「房東不喜歡的房客」，連住都得多付錢。</div></div>
+<p>QS 在介面上每個關鍵字都看得到（在 keyword 表加欄位），三個子分數會各別顯示「Above average / Average / Below average」。下一課我們會深入講前兩個因素怎麼救，第三課專門講到達頁。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>QS 是關鍵字的 1-10 分品質評分</li>
+<li>Ad Rank = Max CPC × QS + 資產影響 + 拍賣情境</li>
+<li>QS 高 → 同樣出價排名更前、CPC 更低</li>
+<li>三大因素：預期 CTR、廣告相關性、到達網頁體驗</li>
+<li>每個子因素分 Above average / Average / Below average</li>
+<li>在 Keywords 報告加 QS 欄位查看</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 品質分數的範圍？</div><div class="opt">0-100</div><div class="opt">1-10</div><div class="answer">✅ 正解</div><div class="opt">A-F</div></div>
+<div class="qa"><div class="qtext">Q2: QS 不包含下列哪個因素？</div><div class="opt">預期 CTR</div><div class="opt">廣告相關性</div><div class="opt">出價金額</div><div class="answer">✅ 正解</div><div class="opt">到達網頁體驗</div></div>
+<div class="qa"><div class="qtext">Q3: QS 為什麼重要？</div><div class="opt">直接決定每日預算</div><div class="opt">影響 Ad Rank → 排名與 CPC</div><div class="answer">✅ 正解</div><div class="opt">控制廣告長度</div></div></div></div>
+</div></article>
+<article class="lesson" id="L6.2" data-lid="6.2"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 6.2 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="6.2"><span>已讀</span></label></div><h3 class="lesson-title">預期 CTR 與廣告相關性</h3><div class="lesson-subtitle">怎麼提升</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>**預期 CTR** 是 Google 預測你的廣告在這個關鍵字上「比同位置的對手」拿到多少點擊率。Google 已經幫你正規化過位置（不會因為你只出現在第三名就被扣分）。如果是 Below average，代表廣告文沒吸引到應該被吸引的人。 **廣告相關性** 看的是「廣告文案 vs. 搜尋意圖」的語意吻合。如果關鍵字是「冷氣安裝 台北」，但廣告標題寫「全國冷氣品牌齊全」——文字沒對到「安裝」、沒對到「台北」，相關性就是 Below average。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">兩個一起救的方法：把意圖相近的關鍵字編成「緊湊主題的廣告群組」(tight-themed ad group)，群組裡只放 5-15 個同主題關鍵字，廣告文案的標題自然帶出核心關鍵字。例如「冷氣安裝 台北」「冷氣裝機 台北」「台北冷氣師傅」放同一群組，標題寫「台北冷氣安裝｜當日到府」。</div></div>
+<p>其他提升做法：(1) 用滿所有資產類型（sitelinks、callouts、structured snippets）— 多資產 = 廣告更顯眼 = CTR 自然上升；(2) RSA 寫 6-10 個標題 + 4 個描述，每個說不同的事，AI 才有牌組可組合；(3) 持續汰換低分標題——資產表現報告 (Asset Performance) 顯示「Low」的標題，500-1000 曝光後就換掉。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>預期 CTR：與同位置對手相比的點擊率預期</li>
+<li>廣告相關性：廣告文案 vs 搜尋意圖的語意吻合</li>
+<li>救法核心：緊湊主題的廣告群組（5-15 個同主題關鍵字）</li>
+<li>標題自然帶出核心關鍵字（避免硬塞）</li>
+<li>用滿所有資產類型 → CTR 自然提升</li>
+<li>RSA 寫 6-10 個標題、4 個描述、每個說不同的事</li>
+<li>資產表現報告 Low 評等 → 500-1000 曝光後汰換</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 廣告相關性看的是？</div><div class="opt">廣告每天的支出</div><div class="opt">廣告文案與搜尋意圖的語意吻合</div><div class="answer">✅ 正解</div><div class="opt">廣告投放時段</div></div>
+<div class="qa"><div class="qtext">Q2: 救預期 CTR 與廣告相關性的核心做法？</div><div class="opt">把所有關鍵字塞到同一個廣告群組</div><div class="opt">緊湊主題廣告群組（5-15 個同主題關鍵字）</div><div class="answer">✅ 正解</div><div class="opt">增加每日預算</div></div>
+<div class="qa"><div class="qtext">Q3: 一個 RSA 標題在 800 曝光後評為 Low，你應該？</div><div class="opt">釘到第一順位逼它曝光</div><div class="opt">汰換掉、換新文案</div><div class="answer">✅ 正解</div><div class="opt">再等 5,000 曝光</div></div></div></div>
+</div></article>
+<article class="lesson" id="L6.3" data-lid="6.3"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 6.3 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="6.3"><span>已讀</span></label></div><h3 class="lesson-title">到達網頁體驗</h3><div class="lesson-subtitle">連帶影響你的廣告排名</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>到達網頁體驗 (Landing Page Experience) 是品質分數的第三個因素，但它常常被忽略——因為它在「廣告之外」。Google 看三件事：(1) 內容相關性，頁面實際內容是否回應廣告承諾；(2) 透明度，是否有隱私條款、聯絡資訊、公司資訊；(3) 導覽便利，使用者能不能順暢找到想要的東西。 2026 年最關鍵的技術指標是 **Core Web Vitals**：**LCP (Largest Contentful Paint) &lt; 2.5 秒**（最大內容繪製時間，頁面最大區塊載入完成的時間）、**FID (First Input Delay) &lt; 100 毫秒**（首次互動延遲，使用者點按鈕後頁面反應的時間）。這兩個數字過了，Google 認定「使用者體驗良好」；過不了，QS 會被扣。</p>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">訊息一致性 (Message Match) 是 LP 體驗的隱形殺手。關鍵字寫「保溫瓶 24 小時保溫」，廣告標題也寫「24 小時保溫保溫瓶」，但到達頁標題卻是「2026 新品系列」——使用者一看就跳離，跳出率 (bounce rate) 飆高，QS 降低。要做到「關鍵字 → 廣告文 → 到達網頁標題 (H1)」三層一致。</div></div>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">三層一致性檢查口訣：「搜什麼、看到什麼、進去看到什麼」。三句話講同一個賣點，三層都對到位，QS 不會差。實際工具：用 PageSpeed Insights 測 LCP/FID，用 Lighthouse 看完整 LP 評分。</div></div></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>LP 體驗看三件事：內容相關性、透明度、導覽便利</li>
+<li>Core Web Vitals 兩大技術門檻：</li>
+<li>**LCP &lt; 2.5 秒**（最大內容繪製）</li>
+<li>**FID &lt; 100 毫秒**（首次互動延遲）</li>
+<li>訊息一致性：關鍵字 → 廣告文 → LP 標題 (H1) 三層一致</li>
+<li>透明度：隱私條款、聯絡資訊、公司資訊都要有</li>
+<li>工具：PageSpeed Insights、Lighthouse</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 2026 LP 體驗的關鍵技術指標 LCP 門檻？</div><div class="opt">&lt; 1 秒</div><div class="opt">&lt; 2.5 秒</div><div class="answer">✅ 正解</div><div class="opt">&lt; 5 秒</div></div>
+<div class="qa"><div class="qtext">Q2: 訊息一致性 (Message Match) 指的是？</div><div class="opt">廣告每天的訊息要一致</div><div class="opt">關鍵字 → 廣告文 → LP 標題三層一致</div><div class="answer">✅ 正解</div><div class="opt">所有 LP 用同一個模版</div></div>
+<div class="qa"><div class="qtext">Q3: FID 量的是什麼？</div><div class="opt">圖片載入速度</div><div class="opt">使用者點擊後頁面的反應時間</div><div class="answer">✅ 正解</div><div class="opt">廣告每次點擊成本</div></div></div></div>
+</div></article>
+</section>
+<section class="chapter" id="C07"><header class="ch-header"><div class="ch-eyebrow">章節 07</div><h2 class="ch-title">AI Max for Search</h2><div class="ch-subtitle">2026 新時代</div><div class="ch-meta">4課</div></header>
+<article class="lesson" id="L7.1" data-lid="7.1"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 7.1 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="7.1"><span>已讀</span></label></div><h3 class="lesson-title">什麼是 AI Max</h3><div class="lesson-subtitle">不是新活動類型，是優化層</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>**AI Max for Search** 是 Google 在 2026 推出的新功能，但它很容易被誤解。第一個重點：**它不是新的活動類型 (campaign type)**，而是套在你現有 Search 活動上的「優化層」(optimization layer)。你不需要砍掉重建，只要在現有活動上打開開關。 AI Max 的核心邏輯：把過去三項分散的能力——關鍵字比對擴大、廣告文字自動產生、到達頁智慧切換——整合成一個由 AI 統一操作的系統。它讓你的 Search 活動同時擁有 DSA (Dynamic Search Ads)、自動產生素材、broad match 的能力，又不會互相打架。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">把 AI Max 想成「為你的 Search 活動加一個自動駕駛模式」。原本你開手排車（自己選關鍵字、寫所有文案、決定 URL），現在加裝自駕模組——你還是有方向盤可以接管，但很多細節 AI 替你處理。</div></div>
+<p>效能數據：Google 官方報告，使用全套 AI Max 功能（三項全開）的廣告主，比僅開「搜尋字詞比對」一項的廣告主，**平均多 7% 的轉換或轉換值**，而且 CPA/ROAS 相似——意思是：在同樣成本下多賺 7%。 誰應該關心？所有 Search 活動的廣告主。因為 2026 年 9 月起，DSA、自動產生素材、broad match 活動會被「強制升級」到 AI Max——這個時間點之後，與其被動接受，不如主動學會。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>AI Max **不是新活動類型**，是現有 Search 活動的優化層</li>
+<li>整合三項能力：搜尋字詞比對、文字客製化、最終網址擴展</li>
+<li>開關式啟用，無需重建活動</li>
+<li>全套啟用平均 +7% 轉換或轉換值，CPA/ROAS 相似</li>
+<li>2026 年 9 月起 DSA / 自動產生素材 / broad match 強制升級</li>
+<li>下一課拆解三大功能的細節</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: AI Max 是？</div><div class="opt">一個新的活動類型</div><div class="opt">套在現有 Search 活動上的優化層</div><div class="answer">✅ 正解</div><div class="opt">一個獨立的 AI 平台</div></div>
+<div class="qa"><div class="qtext">Q2: 全套 AI Max 功能比僅開搜尋字詞比對，平均多多少？</div><div class="opt">1-2%</div><div class="opt">7% 轉換或轉換值</div><div class="answer">✅ 正解</div><div class="opt">38%</div></div>
+<div class="qa"><div class="qtext">Q3: 2026 年 9 月起會發生什麼？</div><div class="opt">AI Max 收費</div><div class="opt">DSA / 自動產生素材 / broad match 強制升級 AI Max</div><div class="answer">✅ 正解</div><div class="opt">Search 活動全面停用</div></div></div></div>
+</div></article>
+<article class="lesson" id="L7.2" data-lid="7.2"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 7.2 課</span><span class="lesson-time">⏱ 5 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="7.2"><span>已讀</span></label></div><h3 class="lesson-title">三大功能</h3><div class="lesson-subtitle">搜尋字詞比對 / 文字客製化 / 最終網址擴展</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>**功能 1：搜尋字詞比對 (Search Term Matching)** — AI 擴大你的關鍵字語意比對範圍。原本 phrase match「冷氣安裝」可能只比對「台北冷氣安裝」「冷氣安裝服務」；開了 AI Max 後，它會比對「冷氣師傅推薦」「家用空調師傅」這種「相同意圖、不同字面」的查詢。**比 broad match 更智慧、比 phrase 更廣**。 **功能 2：文字客製化 (Text Customization)** — AI 看你的廣告 + 到達頁，再用生成式 AI (generative AI) 即時客製化標題和描述。例如你的 RSA 有「全台運送」，但使用者搜「台中當日到貨」——AI 可能即時生成「台中當日到貨｜下單即出」這個標題，提升相關性。 **功能 3：最終網址擴展 (Final URL Expansion)** — AI 把使用者送到「最相關的到達頁」，不一定是你設的那個。例如你活動設定 URL 是首頁，但使用者搜「保溫瓶 500ml 粉紅色」，AI 會直接帶他到「500ml 粉紅保溫瓶」的產品頁。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">三大功能的關係：搜尋字詞比對「找對人」、文字客製化「說對話」、最終網址擴展「送對地方」。三個合起來，等於是 DSA + RSA + Smart Bidding 的綜合體。</div></div>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">風險與控制：(1) 用 **brand exclusions** 排除「不能用我家品牌名做廣告」的關鍵字；(2) 用 **URL exclusions** 排除不能讓 AI 送過去的頁面（例如缺貨頁、結帳頁）；(3) 仔細審 **search terms report** 找新出現的負面關鍵字加否定。</div></div></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>三大功能：找對人 / 說對話 / 送對地方</li>
+<li>功能 1：搜尋字詞比對 — AI 擴大語意比對（比 broad 更智慧）</li>
+<li>功能 2：文字客製化 — 生成式 AI 即時客製標題與描述</li>
+<li>功能 3：最終網址擴展 — 自動把使用者送到最相關的到達頁</li>
+<li>控制工具：brand exclusions、URL exclusions、search term 否定字</li>
+<li>三項全開 → +7% 轉換或轉換值（vs. 僅開一項）</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 「文字客製化」是指？</div><div class="opt">你手動改文案</div><div class="opt">AI 用你的廣告 + LP 即時生成客製標題與描述</div><div class="answer">✅ 正解</div><div class="opt">翻譯成不同語言</div></div>
+<div class="qa"><div class="qtext">Q2: 哪個工具用來控制「AI 不能用我家品牌名做廣告」？</div><div class="opt">URL exclusions</div><div class="opt">Brand exclusions</div><div class="answer">✅ 正解</div><div class="opt">否定關鍵字</div></div>
+<div class="qa"><div class="qtext">Q3: 最終網址擴展的作用？</div><div class="opt">縮短廣告 URL</div><div class="opt">自動把使用者送到最相關的到達頁</div><div class="answer">✅ 正解</div><div class="opt">阻擋競爭對手連結</div></div></div></div>
+</div></article>
+<article class="lesson" id="L7.3" data-lid="7.3"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 7.3 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="7.3"><span>已讀</span></label></div><h3 class="lesson-title">何時該開 AI Max</h3><div class="lesson-subtitle">評估清單</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>AI Max 不是「開了就賺」，要看你的帳戶狀態。下面是 2026 年最常用的「開不開」決策清單。 ✅ **適合開的情況**：(1) 帳戶有穩定轉換追蹤 + Enhanced Conversions；(2) 智慧出價已上線（tCPA / tROAS / Max Conv）超過 4 週；(3) 月轉換 30+；(4) 你的到達頁種類多（有產品頁、類別頁、教學頁）—— AI 才有 URL 可挑；(5) 你的廣告文素材豐富（RSA 已寫滿 6-10 個標題）。</p>
+<div class="hint stop"><span class="hint-icon">🛑</span><div class="hint-body">**暫緩開的情況**：(1) 還在用手動出價；(2) 轉換追蹤沒設好；(3) 整個活動只有一個到達頁（最終網址擴展沒空間）；(4) 你是被法規嚴格管制的產業（金融、健康），文案需逐字審核——文字客製化會生成你沒寫過的句子；(5) 過去三個月剛大改過帳戶結構，AI 還沒學穩。</div></div>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">折衷做法：**三大功能可以個別開關**。例如金融客戶可以只開「搜尋字詞比對」、不開「文字客製化」，這樣 AI 不會生成你沒批准的文案，但仍享受擴大比對的好處。</div></div>
+<p>操作流程：先在「實驗活動 (experiment)」上開 AI Max，跑 4 週 vs 原始活動比較 CPA / ROAS / 轉換量，數據說話。9 月強制升級前，至少要先在實驗活動測過一輪。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>適合開：穩定轉換追蹤 + 智慧出價 + 月 30+ 轉換 + LP 種類多 + 素材豐富</li>
+<li>暫緩開：手動出價 / 轉換沒設好 / 單一 LP / 法規嚴格 / 剛大改結構</li>
+<li>三大功能可個別開關，不必全部一起</li>
+<li>法規嚴格產業：可只開搜尋字詞比對、關閉文字客製化</li>
+<li>建議流程：在 experiment 活動先測 4 週，再決定全帳戶啟用</li>
+<li>9 月強制升級前一定要先在實驗組測過</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 下列哪種情況「不適合」直接全開 AI Max？</div><div class="opt">月 100 轉換、有 5 種 LP、tROAS 已穩定</div><div class="opt">還在用 Manual CPC、轉換追蹤沒設好</div><div class="answer">✅ 正解</div><div class="opt">電商、廣告素材豐富、ROAS 穩定</div></div>
+<div class="qa"><div class="qtext">Q2: 金融、健康類等法規嚴格產業，建議？</div><div class="opt">全開 AI Max</div><div class="opt">只開搜尋字詞比對、關閉文字客製化</div><div class="answer">✅ 正解</div><div class="opt">完全不開</div></div>
+<div class="qa"><div class="qtext">Q3: 啟用前推薦的驗證方式？</div><div class="opt">直接全開</div><div class="opt">用 experiment 活動跑 4 週比較</div><div class="answer">✅ 正解</div><div class="opt">等 9 月強制升級</div></div></div></div>
+</div></article>
+<article class="lesson" id="L7.4" data-lid="7.4"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 7.4 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="7.4"><span>已讀</span></label></div><h3 class="lesson-title">DSA 移轉 AI Max</h3><div class="lesson-subtitle">9 月的強制升級</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>**Dynamic Search Ads (DSA)** 是 Google 多年前推出的「無關鍵字」搜尋廣告——你不寫關鍵字，Google 用你的網站內容自動生成標題、自動比對搜尋查詢。它在電商、大型內容站很常用。 **2026 年 9 月起**，DSA、自動產生素材 (automatically created assets)、broad match 活動將**被強制升級到 AI Max**。之後，你**無法再透過 Google Ads 介面、Google Ads Editor、或 API 建立新的 DSA 活動**。已存在的 DSA 會被自動轉換成「AI Max 模式的 Search 活動」。</p>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">**不要等到 9 月才動手**。轉換期間有兩個風險：(1) 自動升級後活動會進入 1-2 週學習期，CPA / ROAS 可能波動；(2) 你原本的 DSA「動態廣告目標」(Dynamic Ad Targets) 設定可能對應不到新介面的選項。建議 7-8 月主動升級，自己控制時點。</div></div>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">移轉檢查清單：(1) 把 DSA 用過的 URL 來源整理清楚（網頁 feed 或網站索引）；(2) 把要排除的頁面加進 URL exclusions；(3) 把品牌字加進 brand exclusions；(4) 把 RSA 標題寫滿（DSA 沒在用 RSA 的活動，升級前先補）；(5) 開好 Enhanced Conversions。</div></div>
+<p>升級後該關注的指標：搜尋字詞報告（看 AI 帶來的新查詢）、資產表現報告（看 AI 生成的標題評等）、final URL 報告（看 AI 把人送到哪些頁面）。前 4 週每週審。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>DSA = 無關鍵字、用網站內容自動產生的搜尋廣告</li>
+<li>**2026 年 9 月起強制升級到 AI Max**</li>
+<li>9 月後無法再建立新 DSA（介面、Editor、API 都不行）</li>
+<li>建議 7-8 月主動升級，自己控制時點</li>
+<li>移轉前要做：整理 URL 來源、URL exclusions、brand exclusions、補 RSA 標題、開 Enhanced Conversions</li>
+<li>升級後 4 週每週審：搜尋字詞、資產表現、final URL 報告</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 2026 年幾月起 DSA 會強制升級到 AI Max？</div><div class="opt">4 月</div><div class="opt">9 月</div><div class="answer">✅ 正解</div><div class="opt">12 月</div></div>
+<div class="qa"><div class="qtext">Q2: 9 月強制升級後，下列哪件事「不再可能」？</div><div class="opt">在現有 Search 活動加關鍵字</div><div class="opt">透過 Google Ads / Editor / API 建立新 DSA 活動</div><div class="answer">✅ 正解</div><div class="opt">用 AI Max 三大功能</div></div>
+<div class="qa"><div class="qtext">Q3: 建議的移轉時機？</div><div class="opt">等 9 月被動升級</div><div class="opt">7-8 月主動升級，自己控制時點</div><div class="answer">✅ 正解</div><div class="opt">直接刪掉 DSA</div></div></div></div>
+</div></article>
+</section>
+<section class="chapter" id="C08"><header class="ch-header"><div class="ch-eyebrow">章節 08</div><h2 class="ch-title">廣告資產</h2><div class="ch-subtitle">讓你的廣告變大、變強</div><div class="ch-meta">4課</div></header>
+<article class="lesson" id="L8.1" data-lid="8.1"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 8.1 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="8.1"><span>已讀</span></label></div><h3 class="lesson-title">為什麼資產這麼重要</h3><div class="lesson-subtitle">提升 Ad Rank 又不用加錢</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>「資產 (Assets)」這個名字你可能還沒聽熟，但它其實就是 2022 年以前大家熟知的「廣告額外資訊 (Ad Extensions)」。Google 在 2022 年把這套系統改名為 Assets，到了 2026，這已經是官方文件、後台介面、API 都統一使用的標準術語。簡單講：資產就是掛在你 RSA 主廣告旁邊的「外掛元件」，像是網站連結 (sitelinks)、宣傳標語 (callouts)、商家圖片 (image)、商家名稱、價格、優惠、致電按鈕等等。 資產真正的價值有兩層。第一，它會直接讓你的廣告版位「變大」——多了 4 個 sitelinks 就多 4 行內容、多了圖片就多一塊視覺，整則廣告在 SERP 上佔的面積可以從一行擴張到半個畫面，**點擊率自然往上跳**。第二，也是很多人忽略的：資產會進入 Ad Rank 公式。Google 公開說，「資產的預期影響 (expected impact of assets)」是計算廣告排名的因子之一，所以加齊資產，等於不用多出一塊錢就能拉高排名、降低實際 CPC。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">把資產想成「廣告的配菜」——主菜（RSA 標題與描述）再香，沒有配菜就只是一道便當；配滿了，整桌的份量感與選擇感才出得來。</div></div>
+<p>資產分兩種來源：你自己手動建立的 (manual)，以及 Google 用你的網頁與廣告自動產生的 (automated)。兩種會混搭出現，由 Google 在每場拍賣中即時決定要顯示哪幾個。你不能保證每次都全部秀出來，但你能控制的是「庫存夠不夠豐富、品質夠不夠好」——這就是接下來三課要拆的功課。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>「Assets」自 2022 年起取代「Extensions」，2026 是官方標準用語</li>
+<li>資產讓廣告版位變大，直接拉抬 CTR</li>
+<li>資產的預期影響是 Ad Rank 公式的因子之一</li>
+<li>加齊資產 = 不加預算就能降 CPC、提排名</li>
+<li>來源分手動 (manual) 與自動 (automated)，Google 即時挑選</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 「廣告額外資訊 (Extensions)」現在的正確稱呼是？</div><div class="opt">Ad Add-ons</div><div class="opt">Ad Boosters</div><div class="opt">Assets</div><div class="answer">✅ Assets</div><div class="opt">Ad Modules</div></div>
+<div class="qa"><div class="qtext">Q2: 資產主要的兩大價值是？</div><div class="opt">降低 CPC + 增加曝光時段</div><div class="opt">讓版位變大 + 影響 Ad Rank</div><div class="answer">✅ 讓版位變大 + 影響 Ad Rank</div><div class="opt">增加關鍵字數量 + 自動產生否定字</div><div class="opt">取代 RSA 標題</div></div>
+<div class="qa"><div class="qtext">Q3: 哪一個敘述是對的？</div><div class="opt">自動產生的資產一定比手動好</div><div class="opt">手動資產與自動資產可以共存，由 Google 即時挑選</div><div class="answer">✅ 手動資產與自動資產可以共存，由 Google 即時挑選</div><div class="opt">每個廣告群組只能有 1 種資產</div><div class="opt">資產不影響 Ad Rank</div></div></div></div>
+</div></article>
+<article class="lesson" id="L8.2" data-lid="8.2"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 8.2 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="8.2"><span>已讀</span></label></div><h3 class="lesson-title">Sitelinks 網站連結</h3><div class="lesson-subtitle">高價值資產之首</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>在所有資產類型裡，網站連結 (Sitelinks) 是 CTR 影響力最大、也最被 Google 文件反覆推薦的一個。它就是出現在 RSA 主廣告下方的那幾條「次連結」，可以把使用者直接帶到不同子頁——例如「線上預約」、「最新優惠」、「門市據點」、「常見問題」。每一條 sitelink 有自己的標題、最終網址，還有兩行可選的描述。 Google 規定一個活動或廣告群組**至少要有 2 個 sitelinks** 才會被啟用出現；但這只是最低標準。實務上推薦的甜蜜點是 **4 個以上**，最好 6 到 8 個——理由是 SERP 上最多可同時露出 6 條，多餘的 sitelinks 不會浪費，反而讓系統有挑選空間，依照搜尋字詞、裝置、地理動態組合出最相關的那組。</p>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">不要只放 2 個就交差——少於 4 個時，Google 幾乎沒有篩選空間，等於把廣告暴露在「只能用這 2 個、有時甚至顯示不出來」的風險裡。</div></div>
+<p>另一個 2026 必懂的細節：**幫每條 sitelink 加上兩行描述**。加了描述之後，sitelink 會解鎖所謂的「擴展廣告格式 (expanded format)」——版位再變大一倍，每條 sitelink 從一行變成三行。Google 的公開測試顯示，這種擴展格式可以再拉高整體 CTR。撰寫描述時把它當成微型廣告文：第一行說好處、第二行說 CTA 或具體細節，避免重複主廣告的內容。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>Sitelinks 是 CTR 影響力最大的資產類型</li>
+<li>至少 4 個、建議 6-8 個給系統挑選空間</li>
+<li>Google 最多同時顯示 6 條 sitelinks</li>
+<li>加 2 行描述可解鎖「擴展格式」（版位放大）</li>
+<li>子連結指向不同子頁，不要全部導同一頁</li>
+<li>描述當微型廣告：第一行好處、第二行 CTA</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: Google 推薦的 sitelinks 數量甜蜜點是？</div><div class="opt">1-2 個</div><div class="opt">4-8 個</div><div class="answer">✅ 4-8 個</div><div class="opt">15-20 個</div><div class="opt">不需要設定</div></div>
+<div class="qa"><div class="qtext">Q2: 加上 sitelink 兩行描述會發生什麼？</div><div class="opt">沒有影響</div><div class="opt">解鎖擴展廣告格式，版位變大</div><div class="answer">✅ 解鎖擴展廣告格式，版位變大</div><div class="opt">廣告會被停用</div><div class="opt">描述會取代主標題</div></div>
+<div class="qa"><div class="qtext">Q3: 哪一個是 sitelink 撰寫原則？</div><div class="opt">全部導向首頁</div><div class="opt">文字與主廣告完全一樣以強化一致性</div><div class="opt">連到不同子頁、描述當微型廣告</div><div class="answer">✅ 連到不同子頁、描述當微型廣告</div><div class="opt">越短越好，描述空白最佳</div></div></div></div>
+</div></article>
+<article class="lesson" id="L8.3" data-lid="8.3"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 8.3 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="8.3"><span>已讀</span></label></div><h3 class="lesson-title">Callouts 與其他資產</h3><div class="lesson-subtitle">Image、Logo、Business name、Promotion</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>**宣傳標語 (Callouts)** 是另一個必備的「基本款」資產。它跟 sitelink 不同：callout 不可點擊、沒有最終網址，純粹就是短短一句賣點，像「免費退貨」「24/7 客服」「七年原廠保固」「全台門市可取」。Callout 的角色是補上 RSA 標題講不完的差異化承諾，建議準備 **6-8 個**，全部以「好處 (benefit-driven)」為導向、簡短有力。帳戶層級先設一份通用 callouts，活動層級再針對單一產品線覆蓋，避免每個活動都要重複建立。 再來是 2026 視覺化最重要的兩塊：**Business name (商家名稱)** 與 **Business logo (商家標誌)**。這兩個資產會把你的品牌名與圓形商標直接秀在廣告開頭，給品牌一個視覺錨點。對中小品牌特別有用——當使用者在 SERP 上被一整排「看起來像同一家公司」的廣告淹沒時，logo 就是讓你被一眼認出的差異化。Google 對 logo 有規格要求（1:1 正方形、最少 128×128），且需要透過品牌驗證流程啟用。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">把 callout 當「Twitter bio」——一行一句最讓人記得的優點，加在 RSA 主廣告旁等於把整則廣告的「人格」立體化。</div></div>
+<p>**Image assets (圖片資產)** 讓搜尋廣告也能秀圖：產品照、情境照、人像都可以，建議橫式 1.91:1 與方形 1:1 各備幾張。**Promotion (促銷)** 適合節慶檔期，可以指定折扣金額、適用商品、有效期間；**Price (價格)** 適合方案比較型業務；**Lead form** 則是直接在 SERP 收名單。一個原則：**該開的都開**——Google 在每場拍賣會挑最適合的組合，你的工作是把「庫存」備齊。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>Callouts：短句、不可點、6-8 個、benefit-driven</li>
+<li>帳戶層級放通用 callouts、活動層級做差異覆蓋</li>
+<li>Business name + Logo 給品牌視覺錨點，需通過驗證</li>
+<li>Logo 規格：1:1 正方形、最少 128×128</li>
+<li>Image assets 建議橫式 1.91:1 + 方形 1:1 各備幾張</li>
+<li>Promotion、Price、Lead form 等資產該開都開</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: Callout 跟 Sitelink 最大的差別是？</div><div class="opt">Callout 比較貴</div><div class="opt">Callout 不可點、純文字賣點</div><div class="answer">✅ Callout 不可點、純文字賣點</div><div class="opt">Callout 只能在週末顯示</div><div class="opt">沒有差別，只是名字不同</div></div>
+<div class="qa"><div class="qtext">Q2: Callout 建議準備幾個？</div><div class="opt">1 個就夠</div><div class="opt">6-8 個</div><div class="answer">✅ 6-8 個</div><div class="opt">越多越好，至少 30 個</div><div class="opt">不能超過 3 個</div></div>
+<div class="qa"><div class="qtext">Q3: 啟用 Business logo 需要的條件是？</div><div class="opt">圖檔不限規格</div><div class="opt">1:1 正方形、最少 128×128，需通過品牌驗證</div><div class="answer">✅ 1:1 正方形、最少 128×128，需通過品牌驗證</div><div class="opt">必須是 GIF 動態圖</div><div class="opt">必須有透明背景</div></div></div></div>
+</div></article>
+<article class="lesson" id="L8.4" data-lid="8.4"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 8.4 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="8.4"><span>已讀</span></label></div><h3 class="lesson-title">自動產生的資產</h3><div class="lesson-subtitle">用還是不用、怎麼審</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>**自動產生的資產 (Automated assets)** 是 Google 用你的網頁內容、現有廣告文、生成式 AI 產出的 sitelinks、callouts、結構化片段、動態標題等。2026 年它是預設開啟的——你不主動關掉，系統就會默默為你補上自動資產。對人手不足、不想花時間寫資產的廣告主來說，這是免費的版面擴張；但這不代表你可以「丟著不管」。</p>
+<div class="hint stop"><span class="hint-icon">🛑</span><div class="hint-body">自動資產不是免費的午餐——它會用 AI 重寫你的廣告文，偶爾會出現語意走樣、品牌語氣不一致、甚至跟你產品線無關的句子。每個月至少審一次「資產報告 (Asset details)」，把不符合品牌調性的自動資產關掉。</div></div>
+<p>怎麼審？路徑是「廣告與資產 → 資產 → 進階篩選」，選擇「Source = Automatically created」，逐條檢查 impressions/clicks/conversions。對於表現差的、用詞奇怪的，直接「移除」或「停用」；對於跟你的核心訊息打架的（例如系統自動寫了「最便宜」但你品牌定位是高端），也要立刻拿掉。 **測試節奏 (Testing cadence)** 是這一章最後一個重點：**每 4-6 週**換一次 sitelink 文字或 callout 措辭，比較不同版本的 CTR 與轉換。資產不是「設一次用一輩子」——它是動態的庫存，新的促銷、新的賣點、新的子頁都該被加進去。把它當成內容行銷的小型實驗台：每月選一個資產類型、改 2-3 個元素、跑兩週看數據、留贏家、淘弱者。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>自動資產 2026 年預設開啟，不關就會出現</li>
+<li>優點：免費擴張版面、節省人力</li>
+<li>風險：AI 可能寫出走樣或品牌語氣不對的句子</li>
+<li>每月審一次「Source = Automatically created」</li>
+<li>不合適的直接「移除」或「停用」</li>
+<li>測試節奏：每 4-6 週換一次 sitelink/callout 文字</li>
+<li>把資產當「動態庫存」，新賣點、新檔期都要加進去</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 自動產生資產的最大風險是？</div><div class="opt">會花掉額外預算</div><div class="opt">AI 可能寫出走樣或不符品牌的句子</div><div class="answer">✅ AI 可能寫出走樣或不符品牌的句子</div><div class="opt">會關掉手動資產</div><div class="opt">沒有風險，純粹是好事</div></div>
+<div class="qa"><div class="qtext">Q2: 建議多久換一次 sitelink/callout 文字測試？</div><div class="opt">每天</div><div class="opt">每 4-6 週</div><div class="answer">✅ 每 4-6 週</div><div class="opt">一年一次</div><div class="opt">永遠不換</div></div>
+<div class="qa"><div class="qtext">Q3: 審核自動資產時，篩選條件設定為？</div><div class="opt">Source = Manually created</div><div class="opt">Source = Automatically created</div><div class="answer">✅ Source = Automatically created</div><div class="opt">Type = Image only</div><div class="opt">Status = Paused</div></div></div></div>
+</div></article>
+</section>
+<section class="chapter" id="C09"><header class="ch-header"><div class="ch-eyebrow">章節 09</div><h2 class="ch-title">受眾與第一方資料</h2><div class="ch-subtitle">2026 的關鍵差距</div><div class="ch-meta">4課</div></header>
+<article class="lesson" id="L9.1" data-lid="9.1"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 9.1 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="9.1"><span>已讀</span></label></div><h3 class="lesson-title">受眾信號的新角色</h3><div class="lesson-subtitle">從「限制」變「訓練資料」</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>2026 年受眾 (Audiences) 在搜尋廣告裡的角色已經跟三年前完全不同。以前你在搜尋活動加上一個受眾——例如「再行銷名單」或「In-market 汽車買家」——預設行為通常是「Targeting」，意思是「**只**對這個受眾出廣告」，等於一個強硬的篩選器。今天，Google 的預設行為是「Observation」加「**受眾信號 (Audience signals)**」——也就是說，你給的受眾名單變成了**訓練 Smart Bidding 的資料**，而不再是流量的鐵閘門。 這個轉變很關鍵。在 AI 預設出價的世界裡，限制太多反而會餓死系統——Smart Bidding 在每場拍賣處理 70M+ 信號，當你硬性把流量切到一個小受眾，AI 拿到的資料量瞬間下降，學習速度變慢、出價也更保守。新的玩法是：把你最寶貴的第一方名單丟給系統當「樣本」，AI 會去尋找「跟你的客戶長得像」的人，主動擴張到更多潛力高的搜尋者。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">想像受眾信號是「給 AI 看的相片」——你給它一張高價值客戶的全家福，它會去茫茫人海中找長相相似的人下手；如果你限制它「只能找這張照片裡的人」，它就只能在小圈子裡繞。</div></div>
+<p>為什麼這事重要？業界 2026 統計顯示，**有完整第一方資料訊號的帳戶，CPA 比沒有的平均低 20-40%**。這是一個你今天不做、明天就會輸的差距——尤其在競爭激烈的 YMYL (健康/金融) 或高 CPC 行業，受眾信號往往是「你贏對手」與「你被吃掉」的分水嶺。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>2026 預設行為從 Targeting 改為 Observation + Audience signals</li>
+<li>受眾現在是「訓練 Smart Bidding 的資料」，不是流量閘門</li>
+<li>太多限制會餓死 AI、降低學習效率</li>
+<li>AI 會去找「跟你的名單相似」的人擴張</li>
+<li>有完整第一方資料的帳戶，CPA 平均低 20-40%</li>
+<li>不做受眾信號 = 在 AI 時代主動讓出競爭優勢</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 在 2026 年搜尋活動，受眾信號的主要功能是？</div><div class="opt">強制只對特定人投放</div><div class="opt">訓練 Smart Bidding 找出相似高價值族群</div><div class="answer">✅ 訓練 Smart Bidding 找出相似高價值族群</div><div class="opt">取代關鍵字</div><div class="opt">提供折扣碼給特定族群</div></div>
+<div class="qa"><div class="qtext">Q2: 第一方資料齊全的帳戶，CPA 平均比競爭對手？</div><div class="opt">高 50%</div><div class="opt">低 20-40%</div><div class="answer">✅ 低 20-40%</div><div class="opt">完全一樣</div><div class="opt">沒有可量化的差距</div></div>
+<div class="qa"><div class="qtext">Q3: 為什麼把受眾設成嚴格 Targeting 反而不利？</div><div class="opt">Google 會懲罰你</div><div class="opt">AI 拿到的資料量下降、學習速度變慢</div><div class="answer">✅ AI 拿到的資料量下降、學習速度變慢</div><div class="opt">受眾會變大</div><div class="opt">不會有差別</div></div></div></div>
+</div></article>
+<article class="lesson" id="L9.2" data-lid="9.2"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 9.2 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="9.2"><span>已讀</span></label></div><h3 class="lesson-title">Customer Match</h3><div class="lesson-subtitle">客戶名單怎麼用</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>**Customer Match** 是把你 CRM 裡的 email、電話、姓名、地址等個資，加密上傳到 Google，由 Google 比對找出對應的登入帳號，建立一個受眾名單。這是搜尋廣告主把第一方資料導入 Google Ads 最直接的方法。常見用法有三個：**(1) 再行銷**——已購買客戶推新品、棄單者拉回；**(2) 排除**——已成為訂閱戶就不再投放招募廣告，省預算；**(3) Smart Bidding 信號**——把名單當訓練資料找相似客戶。 上傳前要先準備好資料——欄位需要做正規化 (normalization)：email 全小寫去空白、電話加 +886 國碼、姓名拆 first/last。Google 的 hashing 規則用 SHA-256，但後台介面可以自動幫你 hash，不需要自己跑。一份名單通常需要至少 1,000 筆比對成功才會在搜尋廣告啟用，不到 1,000 也能上傳但暫時不會運作。 兩個 2026 必懂的時效細節：**(a) 名單成員最長保留 540 天**（無新活動就會被自動移除）；**(b) 強烈建議每 90 天重新上傳一次**完整名單以維持新鮮度。把它寫進你的 CRM 同步排程裡——半年一次太久、每週一次太頻繁，90 天是業界共識的甜蜜點。</p>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">Customer Match 不是「上傳一次就一勞永逸」——名單會衰減、客戶會流失、新客戶會出現。沒有定期更新的名單，等於把過時的鏡子拿給 AI 看，效果會逐月變差。</div></div></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>Customer Match：上傳 CRM 個資 → Google hash 比對 → 建立受眾</li>
+<li>三大用途：再行銷、排除、Smart Bidding 信號</li>
+<li>上傳前要正規化：email 小寫去空白、電話加國碼</li>
+<li>Hash 用 SHA-256，後台可自動處理</li>
+<li>至少 1,000 筆比對成功才會啟用</li>
+<li>成員最長保留 540 天，建議 90 天更新一次</li>
+<li>不更新 = 給 AI 過時的鏡子，效果逐月衰退</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: Customer Match 名單的最長保留期限是？</div><div class="opt">30 天</div><div class="opt">90 天</div><div class="opt">540 天</div><div class="answer">✅ 540 天</div><div class="opt">永久</div></div>
+<div class="qa"><div class="qtext">Q2: 業界建議多久重新上傳一次完整名單？</div><div class="opt">每天</div><div class="opt">每 90 天</div><div class="answer">✅ 每 90 天</div><div class="opt">每 5 年</div><div class="opt">從不需要</div></div>
+<div class="qa"><div class="qtext">Q3: Customer Match 上傳前的「正規化」是指？</div><div class="opt">把資料壓縮成 zip</div><div class="opt">email 小寫去空白、電話加國碼等格式統一</div><div class="answer">✅ email 小寫去空白、電話加國碼等格式統一</div><div class="opt">把名單翻譯成英文</div><div class="opt">把資料轉成 PDF</div></div></div></div>
+</div></article>
+<article class="lesson" id="L9.3" data-lid="9.3"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 9.3 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="9.3"><span>已讀</span></label></div><h3 class="lesson-title">受眾類型一覽</h3><div class="lesson-subtitle">In-market、Affinity、Remarketing</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>Google Ads 提供的受眾類型可以分成兩條軸：**你提供 (Your data)** 與 **Google 提供 (Google audiences)**。你提供的包括 Customer Match (CRM 名單) 與 Website visitors (網站訪客再行銷)；Google 提供的最常用的三大類是 In-market、Affinity，以及更細的 Detailed demographics。 **In-market audiences (有購買意圖)** 是「最近正在比較或考慮買某品類」的使用者，例如「In-market: 新車買家」「In-market: 房貸申請」「In-market: 健身房會員」。這是 B2C 最高轉換率的 Google 受眾——他們已經在漏斗下游，搜尋活動加上 In-market 信號通常能讓 Smart Bidding 把預算往「即將買的人」傾斜。 **Affinity audiences (興趣)** 是長期穩定的興趣輪廓——「美食家」「健身愛好者」「科技玩家」。它對搜尋廣告的影響比 In-market 弱（畢竟搜尋已經是高意圖場域），但對品牌曝光、長尾關鍵字仍有加分。**Website visitors** 是最古典的再行銷——曾經來過你網站的人，依停留時間、頁面深度切分。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">把這些受眾排成漏斗：Affinity 是「對的人在外圍」、In-market 是「對的人在比價」、Website visitors 是「對的人來過你家」、Customer Match 是「對的人付過錢」。在搜尋活動裡，**越靠近付錢端的受眾，加成效果通常越強**。</div></div>
+<p>**Similar audiences (相似受眾)** 在 2023 年已經被 Google 停用，原本的功能被吸收進 PMax 和 Smart Bidding 的內部信號——所以你不再需要自己手動建相似受眾，把好的第一方名單給系統，AI 自然會幫你擴張到相似族群。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>兩條軸：Your data（你提供）vs Google audiences（Google 提供）</li>
+<li>In-market：正在比較或考慮買的人，搜尋轉換率最高</li>
+<li>Affinity：長期興趣輪廓，影響弱但對品牌曝光有加分</li>
+<li>Website visitors：來過你網站的人，再行銷古典做法</li>
+<li>Customer Match：你的付費客戶，加成最強</li>
+<li>Similar audiences 2023 已停用，功能併入 PMax/Smart Bidding</li>
+<li>漏斗概念：越靠近付錢端，加成越強</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 對搜尋廣告來說，哪種受眾的轉換加成最強？</div><div class="opt">Affinity（興趣）</div><div class="opt">In-market 或 Customer Match</div><div class="answer">✅ In-market 或 Customer Match</div><div class="opt">全國人口</div><div class="opt">沒有差別</div></div>
+<div class="qa"><div class="qtext">Q2: Similar audiences (相似受眾) 在 2026 的狀態是？</div><div class="opt">仍是手動建立的主流</div><div class="opt">已停用，功能併入 Smart Bidding/PMax</div><div class="answer">✅ 已停用，功能併入 Smart Bidding/PMax</div><div class="opt">只在電商可用</div><div class="opt">改名為 Affinity</div></div>
+<div class="qa"><div class="qtext">Q3: 哪個受眾類型代表「正在比較或考慮買的人」？</div><div class="opt">Affinity</div><div class="opt">In-market</div><div class="answer">✅ In-market</div><div class="opt">Demographics</div><div class="opt">Customer Match</div></div></div></div>
+</div></article>
+<article class="lesson" id="L9.4" data-lid="9.4"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 9.4 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="9.4"><span>已讀</span></label></div><h3 class="lesson-title">2026/4 API 變動</h3><div class="lesson-subtitle">Data Manager API 是什麼</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>2026 年 4 月有一個對所有用 API 整合 CRM 的廣告主非常重要的變動：**自 2026/4/1 起，Google Ads API 不再接受新的 Customer Match 採用者**——也就是說，如果你還沒接過 Customer Match API，現在再用 Ads API 上傳會直接被拒。已經在用的舊整合可以繼續，但 Google 強烈建議在 2026 年內全部移轉到新的 **Data Manager API**。 **Data Manager API** 是 Google 為了「跨產品的第一方資料整合」設計的新一代窗口。它跟舊 API 比有三大優勢：**(1) 一次上傳、多處使用**——上傳到 Data Manager 後可以同時餵 Google Ads、PMax、Display &amp; Video 360、Search Ads 360，不必每個產品分開整合；**(2) 加密與保密比對 (Confidential Match)**——使用 secure enclave 技術，連 Google 自己都看不到原始資料；**(3) 同意管理 (Consent management) 內建**——歐盟 GDPR、CCPA 等 consent 訊號可以直接帶在 payload 裡。</p>
+<div class="hint stop"><span class="hint-icon">🛑</span><div class="hint-body">如果你的工程團隊現在還在規劃「我們明年 Q2 才打算接 Customer Match API」——立刻改方案接 Data Manager API。接舊的等於做白工，半年後就要重做。</div></div>
+<p>對中小品牌不用工程整合的廣告主，後台介面 (UI) 的手動上傳功能依然有效，不受這次 API 變動影響。但 UI 上傳的背後其實也是用 Data Manager 在跑——這代表 Google 把整個第一方資料的長期路線押在這條路上，越早熟悉越好。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>2026/4/1 起：Google Ads API 不再接受新 Customer Match 採用</li>
+<li>舊整合可續用，但 Google 強烈建議年內移轉</li>
+<li>新路徑：Data Manager API（一窗口、跨產品）</li>
+<li>三大優勢：一次上傳多處用、Confidential Match 加密、內建 consent</li>
+<li>用 secure enclave，連 Google 都看不到原始資料</li>
+<li>UI 手動上傳不受影響（後台仍透過 Data Manager）</li>
+<li>工程團隊新接整合一律走 Data Manager API</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 從 2026/4/1 起，Google Ads API 在 Customer Match 上的新限制是？</div><div class="opt">完全停用</div><div class="opt">不再接受新採用者</div><div class="answer">✅ 不再接受新採用者</div><div class="opt">改成免費無上限</div><div class="opt">全自動運作</div></div>
+<div class="qa"><div class="qtext">Q2: Data Manager API 的優勢不包括下列哪一項？</div><div class="opt">一次上傳跨多產品</div><div class="opt">內建同意管理</div><div class="opt">Confidential Match 加密</div><div class="opt">自動產生 RSA 標題</div><div class="answer">✅ 自動產生 RSA 標題</div></div>
+<div class="qa"><div class="qtext">Q3: 對中小品牌僅在後台 UI 手動上傳名單的人，這次變動影響是？</div><div class="opt">必須立刻停用</div><div class="opt">UI 手動上傳不受影響</div><div class="answer">✅ UI 手動上傳不受影響</div><div class="opt">名單會被刪除</div><div class="opt">廣告會被暫停</div></div></div></div>
+</div></article>
+</section>
+<section class="chapter" id="C10"><header class="ch-header"><div class="ch-eyebrow">章節 10</div><h2 class="ch-title">優化與報告</h2><div class="ch-subtitle">讓帳戶持續變強</div><div class="ch-meta">4課</div></header>
+<article class="lesson" id="L10.1" data-lid="10.1"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 10.1 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="10.1"><span>已讀</span></label></div><h3 class="lesson-title">解讀搜尋字詞報告</h3><div class="lesson-subtitle">每週要看什麼</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>**搜尋字詞報告 (Search Terms Report)** 是你跟 Google 之間最透明的一面鏡子——它告訴你「使用者實際打了什麼字才看到你的廣告」。在 broad match 與 AI Max 變成預設的 2026 年，這份報告比過去任何時候都重要，因為現在每天都會出現你「沒打算瞄準」的查詢。 **檢視節奏 (Review cadence)**：高花費活動（每日預算 $500 USD 以上或 5,000 NTD 以上）**每週審一次**，其他活動 **每兩週審一次**。打開的路徑是「活動 → 洞察與報告 → 搜尋字詞」，建議直接把「Conversions」「Cost / conv.」「Impressions」「CTR」一次拉出來排序，先按花費降冪——看哪些查詢吃了錢卻不轉換。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">真正的問題不是「完全無關的查詢」（這種一眼就抓得到），而是「**幾乎相關但不轉換**」的查詢——例如你賣高階瑜珈墊，但搜尋字詞是「便宜瑜珈墊」「免費瑜珈墊」——意圖看似相近，實際上是省錢族群、永遠不會買你的產品。這類字最容易被 broad match 抓進來，也最該被列為否定字。</div></div>
+<p>業界 290 萬筆 PPC 帳戶分析指出，前 5% 表現帳戶的**否定關鍵字密度是平均帳戶的 3.4 倍**。這不是因為他們字寫得多，而是因為他們每週固定回來看搜尋字詞報告。把這件事排進你的週一晨會行事曆。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>搜尋字詞報告 = 看到使用者實際打了什麼字</li>
+<li>高花費活動每週審、其他每兩週審</li>
+<li>路徑：活動 → 洞察與報告 → 搜尋字詞</li>
+<li>按花費降冪排序，找「花錢但不轉換」的查詢</li>
+<li>真正的問題是「幾乎相關但不轉換」，不是完全無關的字</li>
+<li>前 5% 帳戶否定字密度是平均的 3.4 倍</li>
+<li>把週審排進固定行事曆</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 高花費活動建議多久審一次搜尋字詞報告？</div><div class="opt">每年一次</div><div class="opt">每週一次</div><div class="answer">✅ 每週一次</div><div class="opt">永遠不審</div><div class="opt">隨機抽查</div></div>
+<div class="qa"><div class="qtext">Q2: 搜尋字詞報告最該優先抓出的是哪種查詢？</div><div class="opt">點擊率 100% 的字</div><div class="opt">幾乎相關但不轉換、花了錢的字</div><div class="answer">✅ 幾乎相關但不轉換、花了錢的字</div><div class="opt">完全沒人搜的字</div><div class="opt">自己的品牌字</div></div>
+<div class="qa"><div class="qtext">Q3: 前 5% 表現帳戶的否定關鍵字密度是平均的幾倍？</div><div class="opt">1 倍（一樣）</div><div class="opt">3.4 倍</div><div class="answer">✅ 3.4 倍</div><div class="opt">100 倍</div><div class="opt">0.5 倍（更少）</div></div></div></div>
+</div></article>
+<article class="lesson" id="L10.2" data-lid="10.2"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 10.2 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="10.2"><span>已讀</span></label></div><h3 class="lesson-title">衡量真正的 KPI</h3><div class="lesson-subtitle">不只是 CTR</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>新手最常犯的錯誤之一：把 **CTR (Click-Through Rate)** 當成最重要的 KPI。CTR 高當然好——它代表你的廣告對搜尋意圖夠相關——但 CTR 不會付你薪水。一個 CTR 12% 卻完全不轉換的廣告，不如一個 CTR 4% 但每點擊都帶來購買的廣告。在 2026 智慧出價時代，真正該盯的是下面這四個。 **(1) CPA (Cost per Acquisition / 每次轉換成本)**：花多少錢拿到一個轉換。判斷你的廣告賺不賺錢的基準。**(2) ROAS (Return on Ad Spend / 廣告投資報酬率)**：每花 1 元帶回多少收入。電商必看，2:1 是基本線、4:1 算健康、8:1+ 算優秀（依毛利而定）。**(3) Conversion Rate (轉換率)**：點擊轉成轉換的比例。低於 2% 多半是到達頁問題、不是廣告問題。**(4) Search Impression Share (搜尋曝光佔比)**：你的廣告在「該出現」的拍賣裡實際出現的比例。低於 60% 通常是預算或競價力不夠。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">把 CTR 當「廣告好不好看」、CPA 當「廣告賺不賺錢」、ROAS 當「投資值不值得」、Impression Share 當「市場佔多少」——四面鏡子合起來才是完整的健康檢查。</div></div>
+<p>看 KPI 還要看「**Impression Share Lost (曝光佔比流失)**」——分成「Lost to Budget (預算)」與「Lost to Rank (排名)」兩種。如果是 Budget 高，代表預算不夠、加碼可解；如果是 Rank 高，代表 Quality Score 或出價不夠，這時加預算沒用，要回頭改廣告文、改到達頁、改出價策略。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>CTR 高不等於賺錢，別當主要 KPI</li>
+<li>四大真 KPI：CPA、ROAS、Conv Rate、Impression Share</li>
+<li>CPA：每次轉換成本，判斷賺不賺錢</li>
+<li>ROAS：電商必看，2:1 基本、4:1 健康、8:1+ 優秀</li>
+<li>Conv Rate &lt; 2% 多半是到達頁問題</li>
+<li>Impression Share &lt; 60% 代表預算或競價力不夠</li>
+<li>Lost to Budget → 加預算；Lost to Rank → 改廣告/出價策略</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 為什麼 CTR 不適合當唯一的 KPI？</div><div class="opt">CTR 數據不準</div><div class="opt">CTR 高不代表會轉換</div><div class="answer">✅ CTR 高不代表會轉換</div><div class="opt">Google 不提供 CTR</div><div class="opt">CTR 越低越好</div></div>
+<div class="qa"><div class="qtext">Q2: ROAS 4:1 在 2026 電商的意義是？</div><div class="opt">虧損中</div><div class="opt">算健康水平</div><div class="answer">✅ 算健康水平</div><div class="opt">等於 CTR</div><div class="opt">必須立刻停投</div></div>
+<div class="qa"><div class="qtext">Q3: 「Lost to Rank」很高代表什麼？</div><div class="opt">預算太多</div><div class="opt">出價或 Quality Score 不夠，加預算沒用</div><div class="answer">✅ 出價或 Quality Score 不夠，加預算沒用</div><div class="opt">廣告太成功</div><div class="opt">受眾過多</div></div></div></div>
+</div></article>
+<article class="lesson" id="L10.3" data-lid="10.3"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 10.3 課</span><span class="lesson-time">⏱ 4 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="10.3"><span>已讀</span></label></div><h3 class="lesson-title">預算管理與分配</h3><div class="lesson-subtitle">Smart Bidding 時代的預算邏輯</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>在手動出價時代，預算的邏輯很單純：先定每日上限、再按出價×搜尋量估流量。但在 Smart Bidding 接管的 2026 年，這個邏輯翻了——**預算不是「每天最多花多少」，而是「給 AI 多少彈藥去打仗」**。Google 演算法每天會在預算內動態調整：高轉換機率時段拉高出價、低時段壓低，所以每日花費可能在預算的 50%~200% 之間飄動（月底會打平）。 **新活動的預算起手式**：用「歷史 CPA × 期望日轉換數」當基準。例如目標 CPA 是 NTD 500、每天希望拿 5 個轉換 → 起步預算 NTD 2,500。**不要設太低**——Smart Bidding 需要每月 30+ 轉換才學得起來，預算卡到只能拿 5 個轉換的活動，AI 永遠進不了穩定期。</p>
+<div class="hint warn"><span class="hint-icon">⚠️</span><div class="hint-body">不要動不動就調預算——Smart Bidding 在預算大幅變動（&gt;30%）後會進入 1-2 週「再學習 (re-learning)」狀態，這段時間表現會浮動。要加預算就一次到位、要砍也分階段。</div></div>
+<p>**預算分配 (Allocation) 的優先順序**：把錢往「ROAS 最高且尚有 Impression Share 空間」的活動倒。如果一個活動 ROAS 8:1 但 Impression Share 已經 95%，加錢效益有限；另一個 ROAS 5:1 但 Impression Share 只有 40%，加錢的邊際報酬反而更大。用「**邊際 ROAS (marginal ROAS)**」思考，而不是只看平均 ROAS。 **共用預算 (Shared budget)** 適合主題類似、CPA 相近的活動群組——讓 AI 自動在活動間調度。但**品牌字活動千萬不要跟一般字共用預算**——品牌字便宜、轉換高、會把預算全吃光，一般字反而沒錢花。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>Smart Bidding 時代：預算是「給 AI 的彈藥」，不是日花上限</li>
+<li>每日花費可能在 50%~200% 飄動，月底打平</li>
+<li>起步預算 = 目標 CPA × 期望日轉換數</li>
+<li>預算太低 = AI 學不起來（要每月 30+ 轉換）</li>
+<li>預算變動 &gt;30% 觸發 1-2 週再學習期</li>
+<li>用「邊際 ROAS」分配，不只看平均</li>
+<li>共用預算適合同主題活動</li>
+<li>品牌字 vs 一般字千萬別共用預算</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 在 Smart Bidding 下，每日預算的角色是？</div><div class="opt">每天的硬性上限</div><div class="opt">給 AI 動態調度的彈藥，可達 200%</div><div class="answer">✅ 給 AI 動態調度的彈藥，可達 200%</div><div class="opt">不再有預算概念</div><div class="opt">Google 自動付款</div></div>
+<div class="qa"><div class="qtext">Q2: 預算大幅變動（&gt;30%）會發生什麼？</div><div class="opt">立刻看到效果</div><div class="opt">觸發 1-2 週再學習，表現會浮動</div><div class="answer">✅ 觸發 1-2 週再學習，表現會浮動</div><div class="opt">廣告會被暫停</div><div class="opt">CPA 自動歸零</div></div>
+<div class="qa"><div class="qtext">Q3: 預算分配時應該優先看？</div><div class="opt">平均 ROAS 最高的活動</div><div class="opt">邊際 ROAS 高且 Impression Share 還有空間的活動</div><div class="answer">✅ 邊際 ROAS 高且 Impression Share 還有空間的活動</div><div class="opt">花最少錢的活動</div><div class="opt">最舊的活動</div></div></div></div>
+</div></article>
+<article class="lesson" id="L10.4" data-lid="10.4"><header class="lesson-header"><div class="lesson-meta-row"><span class="lesson-num">第 10.4 課</span><span class="lesson-time">⏱ 5 分鐘</span><label class="progress-toggle"><input type="checkbox" class="progress-check" data-lid="10.4"><span>已讀</span></label></div><h3 class="lesson-title">常見錯誤與優化檢查清單</h3><div class="lesson-subtitle">30 點自我檢查</div></header><div class="lesson-body">
+<div class="lesson-section"><h4 class="section-title">讀一讀</h4><div class="section-body"><p>走到課程的最後，你已經學會了從帳戶結構、關鍵字、RSA、出價、品質分數、AI Max、資產、受眾，一直到優化與報告的完整地圖。但 Google Ads 是一門「**做得越多越會錯**」的學問——同樣的功能在不同帳戶、不同時點、不同預算規模下，最佳解都不同。這一課給你一份可以每月對著跑一次的 **30 點自我檢查清單**，分七大類別。 建議用法：把它存進你的 Notion 或試算表，每月固定一天（例如月初第二週的週一）拿出來逐項打勾。能勾的代表你已經做了；不能勾的，當月找一週的時間補上。三個月後你會發現多數項目都進入「常態化」，那時候再進階——例如導入更細的 lookback window 分析、跨平台歸因比較、增量測試 (incrementality testing) 等。</p>
+<div class="hint"><span class="hint-icon">💡</span><div class="hint-body">把這份清單當「健身菜單」——不是看一次就有效，而是每月跑一次、半年後就會體質完全不同。前 5% 表現帳戶與一般帳戶的差別，從來不是某個秘訣，而是「**他們持續做這 30 件事**」。</div></div>
+<p>下面的清單刻意寫得「能直接執行」——每一條都是一個具體動作，不是空泛概念。看到不熟的詞，回頭查對應章節的內容，把它變成你的工作流的一部分。</p></div></div>
+<div class="lesson-section"><h4 class="section-title">重點整理</h4><div class="section-body"><ul class="bullets">
+<li>帳戶設定：是否已開 Enhanced Conversions for web + leads（2026/6 整合單一開關）</li>
+<li>帳戶設定：是否已設好至少 3 個轉換動作（主轉換、輔助轉換、micro-conversion）</li>
+<li>帳戶設定：是否已開 Consent Mode V2（EEA/UK 必備）</li>
+<li>帳戶設定：是否已驗證 Business name、Logo、網域所有權</li>
+<li>關鍵字：是否每週審搜尋字詞報告（高花費活動）</li>
+<li>關鍵字：是否建立帳戶級主否定清單 + 活動級調整清單</li>
+<li>關鍵字：是否已淘汰 SKAG 結構、整併成主題式廣告群組</li>
+<li>關鍵字：新活動是否先用 phrase/exact 累積 60 天再試 broad</li>
+<li>廣告文：每個 RSA 是否有 6-10 個標題、4 個描述</li>
+<li>廣告文：每個標題是否說不同的事（賣點/好處/CTA）</li>
+<li>廣告文：釘選是否減到最少（只在強制位置才釘）</li>
+<li>廣告文：是否每月優化 RSA 兩到三個元素</li>
+<li>廣告文：標題 500-1000 次曝光後若評 Low 是否已換掉</li>
+<li>出價：是否使用 Smart Bidding（不再手動 CPC）</li>
+<li>出價：tCPA 是否從歷史 CPA 起步、再分段往下調</li>
+<li>出價：切換策略是否預留 3 週緩衝 + 60 轉換</li>
+<li>出價：是否避免在預算 &gt;30% 變動的同時切換策略</li>
+<li>資產：是否至少 4 個 sitelinks、每個有兩行描述</li>
+<li>資產：是否 6-8 個 callouts、benefit-driven 短句</li>
+<li>資產：是否每 4-6 週測試新資產文字</li>
+<li>資產：是否每月審自動產生資產、移除走樣項</li>
+<li>資產：Business name + Logo + Image 是否已上齊</li>
+<li>受眾：是否已上傳 Customer Match 名單作為 Observation 信號</li>
+<li>受眾：Customer Match 是否每 90 天更新一次</li>
+<li>受眾：In-market 與 Affinity 是否已加為 Observation</li>
+<li>受眾：API 整合是否走 Data Manager API（非舊 Ads API）</li>
+<li>報告：是否每週看 CPA、ROAS、Conv Rate、Impression Share 四大 KPI</li>
+<li>報告：Impression Share Lost 是分 Budget 還是 Rank 已查明</li>
+<li>報告：是否每月檢查到達頁 Core Web Vitals（LCP &lt; 2.5s）</li>
+<li>報告：30 天 / 90 天 / 半年三段對比是否定期跑一次</li>
+</ul></div></div>
+<div class="lesson-section"><h4 class="section-title">練習題</h4><div class="section-body"><div class="qa"><div class="qtext">Q1: 這份檢查清單建議的使用頻率是？</div><div class="opt">每天</div><div class="opt">每月固定一天逐項勾</div><div class="answer">✅ 每月固定一天逐項勾</div><div class="opt">一年一次</div><div class="opt">不需要使用</div></div>
+<div class="qa"><div class="qtext">Q2: 下列哪一項不在帳戶設定類別？</div><div class="opt">開 Enhanced Conversions</div><div class="opt">設 Consent Mode V2</div><div class="opt">驗證 Business name 與 Logo</div><div class="opt">每週審搜尋字詞報告</div><div class="answer">✅ 每週審搜尋字詞報告</div></div>
+<div class="qa"><div class="qtext">Q3: 「前 5% 表現帳戶」跟一般帳戶最大的差別是？</div><div class="opt">預算遠高於別人</div><div class="opt">持續執行這 30 件事</div><div class="answer">✅ 持續執行這 30 件事</div><div class="opt">用了秘密的 API</div><div class="opt">Google 給他們特別待遇</div></div></div></div>
+</div></article>
+</section>
+    <div class="search-empty" id="search-empty" style="display:none;">沒有符合的課程。試試其他關鍵字。</div>
+  </main>
+</div>
+<script>
+(function() {
+  const STORAGE_KEY = "Google Ads 搜尋廣告_progress_v1";
+  const OPEN_KEY = "Google Ads 搜尋廣告_open_chapters_v1";
+  const totalLessons = 40;
+  function loadJSON(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch(e) { return {}; } }
+  function saveJSON(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+  let progress = loadJSON(STORAGE_KEY);
+  let openChapters = loadJSON(OPEN_KEY);
+  document.querySelectorAll(".nav-chapter").forEach(ch => { if (openChapters[ch.dataset.ch]) ch.dataset.open = "true"; });
+  document.querySelectorAll(".nav-ch-toggle").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const ch = btn.parentElement;
+      const isOpen = ch.dataset.open === "true";
+      ch.dataset.open = isOpen ? "false" : "true";
+      btn.setAttribute("aria-expanded", !isOpen);
+      openChapters[ch.dataset.ch] = !isOpen;
+      saveJSON(OPEN_KEY, openChapters);
+    });
+  });
+  function applyProgress() {
+    let count = 0;
+    document.querySelectorAll(".progress-check").forEach(cb => {
+      const lid = cb.dataset.lid;
+      const done = !!progress[lid];
+      cb.checked = done;
+      const article = document.getElementById("L" + lid);
+      if (article) article.classList.toggle("done", done);
+      const link = document.querySelector('.nav-lessons a[data-lid="' + lid + '"]');
+      if (link) link.classList.toggle("done", done);
+      if (done) count++;
+    });
+    document.getElementById("progress-count").textContent = count;
+    document.getElementById("progress-bar-fill").style.width = (count / totalLessons * 100) + "%";
+  }
+  applyProgress();
+  document.querySelectorAll(".progress-check").forEach(cb => {
+    cb.addEventListener("change", () => {
+      const lid = cb.dataset.lid;
+      if (cb.checked) progress[lid] = true; else delete progress[lid];
+      saveJSON(STORAGE_KEY, progress);
+      applyProgress();
+    });
+  });
+  const searchInput = document.getElementById("search");
+  const searchEmpty = document.getElementById("search-empty");
+  searchInput.addEventListener("input", () => {
+    const q = searchInput.value.trim().toLowerCase();
+    let anyMatch = false;
+    document.querySelectorAll(".chapter").forEach(chSec => {
+      let chMatch = false;
+      chSec.querySelectorAll(".lesson").forEach(les => {
+        if (!q) { les.classList.remove("hidden"); chMatch = true; return; }
+        const match = les.textContent.toLowerCase().includes(q);
+        les.classList.toggle("hidden", !match);
+        if (match) chMatch = true;
+      });
+      chSec.classList.toggle("hidden", q && !chMatch);
+      if (chMatch) anyMatch = true;
+    });
+    searchEmpty.style.display = (q && !anyMatch) ? "block" : "none";
+  });
+  document.querySelectorAll('.nav-lessons a').forEach(a => {
+    a.addEventListener("click", (e) => {
+      const href = a.getAttribute("href");
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.pushState(null, "", href);
+        document.querySelectorAll(".nav-lessons a").forEach(x => x.classList.remove("active"));
+        a.classList.add("active");
+      }
+    });
+  });
+  if (location.hash) {
+    const lid = location.hash.replace("#L", "");
+    document.querySelectorAll(".nav-chapter").forEach(ch => {
+      if (ch.querySelector('a[data-lid="' + lid + '"]')) {
+        ch.dataset.open = "true"; openChapters[ch.dataset.ch] = true; saveJSON(OPEN_KEY, openChapters);
+      }
+    });
+    setTimeout(() => { const el = document.querySelector(location.hash); if (el) el.scrollIntoView({ block: "start" }); }, 100);
+  } else if (Object.keys(openChapters).length === 0) {
+    const first = document.querySelector(".nav-chapter");
+    if (first) { first.dataset.open = "true"; openChapters[first.dataset.ch] = true; saveJSON(OPEN_KEY, openChapters); }
+  }
+})();
+</script>
+</body>
+</html>
